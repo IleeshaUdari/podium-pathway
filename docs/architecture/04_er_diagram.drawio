@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T12:15:00.000Z" agent="PodiumPathway" version="24.7.17" type="device">
+  <diagram id="erd-star" name="ER Diagram - Star Schema">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="ertitle" value="PodiumPathwayDB — Entity-Relationship Diagram (Schema [dw] · Atlanta 1996 – Rio 2016)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="900" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- DimAthlete -->
+        <mxCell id="t_ath" value="dw.DimAthlete (53,201 rows)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ath_c1" value="PK  AthleteKey : INT IDENTITY" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="t_ath">
+          <mxGeometry y="28" width="280" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ath_c2" value="UQ  SourceAthleteID : INT NOT NULL" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_ath">
+          <mxGeometry y="56" width="280" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t_ath_c3" value="Sex : CHAR(1) CHECK ('M','F') · No PII Name" style="text;strokeColor=none;fillColor=#F0FDFA;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#0F766E;" vertex="1" parent="t_ath">
+          <mxGeometry y="84" width="280" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- DimEvent -->
+        <mxCell id="t_evt" value="dw.DimEvent (456 rows)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t_evt_c1" value="PK  EventKey : INT IDENTITY" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="t_evt">
+          <mxGeometry y="28" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_evt_c2" value="Sport : NVARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_evt">
+          <mxGeometry y="54" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_evt_c3" value="UQ  EventName : NVARCHAR(256) NOT NULL" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_evt">
+          <mxGeometry y="80" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_evt_c4" value="EventGenderCategory : VARCHAR(10)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_evt">
+          <mxGeometry y="106" width="280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_evt_c5" value="IsTeamEvent : BIT (120 Team / 336 Indiv)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#B45309;" vertex="1" parent="t_evt">
+          <mxGeometry y="132" width="280" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- FactResult (Center) -->
+        <mxCell id="t_fact" value="dw.FactResult (102,643 rows)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#B45309;fontColor=#FFFFFF;strokeColor=#B45309;rounded=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="480" y="130" width="340" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c1" value="PK  ResultKey : BIGINT IDENTITY" style="text;strokeColor=none;fillColor=#FFFBEB;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="t_fact">
+          <mxGeometry y="30" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c2" value="FK  AthleteKey : INT -&gt; DimAthlete" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="t_fact">
+          <mxGeometry y="56" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c3" value="FK  EventKey : INT -&gt; DimEvent" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="t_fact">
+          <mxGeometry y="80" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c4" value="FK  GamesKey : INT -&gt; DimGames" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="t_fact">
+          <mxGeometry y="104" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c5" value="FK  NOCKey : INT -&gt; DimNOC" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#1D4ED8;" vertex="1" parent="t_fact">
+          <mxGeometry y="128" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c6" value="Age : TINYINT NULL CHECK (10..90)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="152" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c7" value="HeightCm : DECIMAL(5,1) NULL CHECK (100..250)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="176" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c8" value="WeightKg : DECIMAL(5,1) NULL CHECK (20..250)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="200" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c9" value="Bmi : DECIMAL(5,2) NULL" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="224" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c10" value="MedalType : VARCHAR(10) ('Gold','Silver','Bronze','Non-medal')" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="248" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c11" value="IsMedallist : BIT · MedalRank : TINYINT (0..3)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="272" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c12" value="TeamName : NVARCHAR(150) NOT NULL" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="296" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c13" value="IsImplausibleBiometric : BIT (2 flagged)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="320" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="f_c14" value="AthleteGamesEventSeq : SMALLINT" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_fact">
+          <mxGeometry y="344" width="340" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- DimGames -->
+        <mxCell id="t_gms" value="dw.DimGames (11 rows)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="90" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gms_c1" value="PK  GamesKey : INT IDENTITY" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="t_gms">
+          <mxGeometry y="28" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gms_c2" value="UQ  GamesName : VARCHAR(32)" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_gms">
+          <mxGeometry y="54" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gms_c3" value="GamesYear : SMALLINT CHECK (1996..2016)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_gms">
+          <mxGeometry y="80" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gms_c4" value="Season : VARCHAR(10) ('Summer','Winter')" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_gms">
+          <mxGeometry y="106" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_gms_c5" value="HostCity : NVARCHAR(100) · SeasonOrdinal" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_gms">
+          <mxGeometry y="132" width="300" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- DimNOC -->
+        <mxCell id="t_noc" value="dw.DimNOC (210 rows)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="420" width="300" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="t_noc_c1" value="PK  NOCKey : INT IDENTITY" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="t_noc">
+          <mxGeometry y="28" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_noc_c2" value="UQ  NOCCode : CHAR(3) NOT NULL" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_noc">
+          <mxGeometry y="54" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_noc_c3" value="RegionName : NVARCHAR(128) (SGP mapped)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_noc">
+          <mxGeometry y="80" width="300" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_noc_c4" value="Notes : NVARCHAR(256) NULL" style="text;strokeColor=none;fillColor=#F8FAFC;align=left;verticalAlign=middle;spacingLeft=8;fontSize=11;fontColor=#334155;" vertex="1" parent="t_noc">
+          <mxGeometry y="106" width="300" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Cardinality Relationships (1 to Many Crow's Foot) -->
+        <mxCell id="rel_ath" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;strokeWidth=2;strokeColor=#475569;fontSize=11;fontStyle=1;" edge="1" parent="1" source="t_ath" target="f_c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_evt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;strokeWidth=2;strokeColor=#475569;fontSize=11;fontStyle=1;" edge="1" parent="1" source="t_evt" target="f_c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_gms" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;strokeWidth=2;strokeColor=#475569;fontSize=11;fontStyle=1;" edge="1" parent="1" source="t_gms" target="f_c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_noc" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERone;strokeWidth=2;strokeColor=#475569;fontSize=11;fontStyle=1;" edge="1" parent="1" source="t_noc" target="f_c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
