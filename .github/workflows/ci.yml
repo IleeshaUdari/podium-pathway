@@ -18,7 +18,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y unixodbc-dev
       - name: Create venv and install Python dependencies
         run: |
-          uv venv --python 3.13 .venv
+          uv venv --clear --python 3.13 .venv
           uv pip install --python .venv/bin/python -e ".[dev]"
       - name: Lint Python with Ruff
         run: .venv/bin/ruff check backend ml scripts
