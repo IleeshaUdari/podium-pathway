@@ -42,3 +42,6 @@ ignore = ["E501"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["ml/tests", "backend/tests"]
+
+[tool.setuptools.packages.find]
+include = ["backend*", "ml*"]
