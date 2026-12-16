@@ -63,10 +63,7 @@ def compute_ece(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10) -> flo
     ece = 0.0
     n = len(y_true)
     for lo, hi in zip(bins[:-1], bins[1:], strict=True):
-        if hi == 1.0:
-            mask = (y_prob >= lo) & (y_prob <= hi)
-        else:
-            mask = (y_prob >= lo) & (y_prob < hi)
+        mask = (y_prob >= lo) & (y_prob <= hi) if hi == 1.0 else (y_prob >= lo) & (y_prob < hi)
         if not np.any(mask):
             continue
         acc = float(np.mean(y_true[mask]))
