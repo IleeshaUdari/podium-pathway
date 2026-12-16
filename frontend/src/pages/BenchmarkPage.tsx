@@ -272,42 +272,20 @@ export const BenchmarkPage: React.FC = () => {
                 <ReliabilityBadge tier={data.reliability_tier} isLow={data.is_low_sample_size} />
               </div>
             </div>
-            <div className="bg-white border border-slate-200 border-t-2 border-t-amber-600 rounded-xl p-4 shadow-2xs flex flex-col justify-between">
-              <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                  ML Medallist Proximity
-                </div>
-                <div className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono-num">
-                  {data.ml_assessment
-                    ? `${data.ml_assessment.medallist_proximity_score.toFixed(1)} / 100`
-                    : "N/A"}
-                </div>
-                <div className="mt-1 text-xs text-slate-500 leading-snug">
-                  {data.ml_assessment
-                    ? `Mahalanobis d = ${data.ml_assessment.mahalanobis_distance.toFixed(2)}`
-                    : ""}
-                </div>
-              </div>
-              {data.ml_assessment && (
-                <div className="mt-2.5">
-                  <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${
-                      data.ml_assessment.medallist_proximity_score >= 70
-                        ? "bg-teal-50 text-teal-800 border-teal-200"
-                        : data.ml_assessment.medallist_proximity_score >= 40
-                          ? "bg-amber-50 text-amber-900 border-amber-200"
-                          : "bg-slate-100 text-slate-700 border-slate-300"
-                    }`}
-                  >
-                    {data.ml_assessment.medallist_proximity_score >= 70
-                      ? "Strong Envelope Alignment"
-                      : data.ml_assessment.medallist_proximity_score >= 40
-                        ? "Moderate Alignment · Advisory"
-                        : "Outside Typical P25–P75 · Advisory Only"}
-                  </span>
-                </div>
-              )}
-            </div>
+            <KpiCard
+              label="ML Medallist Proximity"
+              value={
+                data.ml_assessment
+                  ? `${data.ml_assessment.medallist_proximity_score.toFixed(1)} / 100`
+                  : "N/A"
+              }
+              detail={
+                data.ml_assessment
+                  ? `Mahalanobis d = ${data.ml_assessment.mahalanobis_distance.toFixed(2)}`
+                  : ""
+              }
+              accent="gold"
+            />
             <KpiCard
               label="Relative Likelihood Index"
               value={
