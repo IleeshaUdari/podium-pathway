@@ -210,7 +210,7 @@ export const BenchmarkPage: React.FC = () => {
             />
           </div>
 
-          <div className="bg-slate-50 rounded-lg px-3.5 py-2 border border-slate-200 flex items-center justify-between">
+          <div className="bg-slate-50 rounded-lg px-3.5 py-2 border border-slate-200 flex items-center justify-between gap-2">
             <div>
               <div className="text-[11px] uppercase tracking-wider text-slate-500 font-medium">
                 Derived BMI
@@ -219,9 +219,25 @@ export const BenchmarkPage: React.FC = () => {
                 {bmi.toFixed(1)} <span className="text-xs font-normal text-slate-500">kg/m²</span>
               </div>
             </div>
-            {data && (
-              <ReliabilityBadge tier={data.reliability_tier} isLow={data.is_low_sample_size} />
-            )}
+            <span
+              className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
+                bmi < 13 || bmi > 50
+                  ? "bg-rose-50 text-rose-800 border-rose-200"
+                  : bmi < 18.5 || bmi >= 30
+                    ? "bg-amber-50 text-amber-900 border-amber-200"
+                    : "bg-emerald-50 text-emerald-800 border-emerald-200"
+              }`}
+            >
+              {bmi < 13 || bmi > 50
+                ? "Extreme (<13 or >50)"
+                : bmi < 18.5
+                  ? "Underweight (<18.5)"
+                  : bmi < 25
+                    ? "Normal (18.5–24.9)"
+                    : bmi < 30
+                      ? "Athletic / Over (25–29.9)"
+                      : "High Mass (30–50)"}
+            </span>
           </div>
         </div>
       </section>
@@ -240,12 +256,22 @@ export const BenchmarkPage: React.FC = () => {
       {data && !data.empty_result && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <KpiCard
-              label="Sample Size (Medallists / All)"
-              value={`${data.medallist_n.toLocaleString()} / ${data.all_participant_n.toLocaleString()}`}
-              detail={isFetching ? "Updating..." : `${data.season} cohort (${data.from_year}–${data.to_year})`}
-              accent="slate"
-            />
+            <div className="bg-white border border-slate-200 border-t-2 border-t-slate-800 rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                  Sample Size (Medallists / All)
+                </div>
+                <div className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono-num">
+                  {`${data.medallist_n.toLocaleString()} / ${data.all_participant_n.toLocaleString()}`}
+                </div>
+                <div className="mt-1 text-xs text-slate-500 leading-snug">
+                  {isFetching ? "Updating..." : `${data.season} cohort (${data.from_year}–${data.to_year})`}
+                </div>
+              </div>
+              <div className="mt-2.5">
+                <ReliabilityBadge tier={data.reliability_tier} isLow={data.is_low_sample_size} />
+              </div>
+            </div>
             <KpiCard
               label="ML Medallist Proximity"
               value={
