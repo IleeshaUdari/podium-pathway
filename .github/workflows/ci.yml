@@ -14,15 +14,19 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.13"
-      - name: Install Python dependencies
-        run: uv pip install --system -e ".[dev]"
+      - name: Install system ODBC headers
+        run: sudo apt-get update && sudo apt-get install -y unixodbc-dev
+      - name: Create venv and install Python dependencies
+        run: |
+          uv venv --python 3.13 .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
       - name: Lint Python with Ruff
-        run: ruff check backend ml scripts
+        run: .venv/bin/ruff check backend ml scripts
       - name: Run ML unit & leakage tests
-        run: pytest ml/tests -v
+        run: .venv/bin/pytest ml/tests -v
       - name: Validate RDL 2016 XML schemas & Power BI theme
         run: |
-          python -c "
+          .venv/bin/python -c "
           import json, xml.etree.ElementTree as ET
           from pathlib import Path
           for p in sorted(Path('bi/rdl').glob('*.rdl')):
