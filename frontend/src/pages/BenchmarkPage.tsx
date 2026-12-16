@@ -274,6 +274,7 @@ export const BenchmarkPage: React.FC = () => {
             </div>
             <KpiCard
               label="ML Medallist Proximity"
+              tooltip="0–100 score showing how close the athlete's Age, Height, and Weight are to the typical Olympic medallist in this sport. Higher = closer match."
               value={
                 data.ml_assessment
                   ? `${data.ml_assessment.medallist_proximity_score.toFixed(1)} / 100`
@@ -288,6 +289,7 @@ export const BenchmarkPage: React.FC = () => {
             />
             <KpiCard
               label="Relative Likelihood Index"
+              tooltip="Compares this profile's calibrated medallist probability against the sport's average medallist rate (e.g. 1.07x = 7% above cohort baseline)."
               value={
                 data.ml_assessment
                   ? `${data.ml_assessment.relative_likelihood_index.toFixed(2)}×`

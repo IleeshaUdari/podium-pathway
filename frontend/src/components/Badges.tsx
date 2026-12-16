@@ -1,12 +1,22 @@
 import React from "react";
-import { AlertTriangle, CheckCircle2, Info, ShieldAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, HelpCircle, Info, ShieldAlert } from "lucide-react";
+
+export const InfoTooltip: React.FC<{ text: string }> = ({ text }) => (
+  <span className="relative inline-flex items-center group ml-1 align-middle">
+    <HelpCircle className="h-3.5 w-3.5 text-slate-400 hover:text-slate-600 cursor-help" />
+    <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-60 rounded-lg bg-slate-900 text-white text-[11px] font-normal normal-case tracking-normal leading-snug px-2.5 py-2 shadow-lg z-40">
+      {text}
+    </span>
+  </span>
+);
 
 export const KpiCard: React.FC<{
   label: string;
   value: string;
   detail?: string;
   accent?: "slate" | "gold" | "teal" | "blue";
-}> = ({ label, value, detail, accent = "slate" }) => {
+  tooltip?: string;
+}> = ({ label, value, detail, accent = "slate", tooltip }) => {
   const accentBorder = {
     slate: "border-t-slate-800",
     gold: "border-t-amber-600",
@@ -18,7 +28,10 @@ export const KpiCard: React.FC<{
     <div
       className={`bg-white border border-slate-200 border-t-2 ${accentBorder} rounded-xl p-4 shadow-2xs`}
     >
-      <div className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</div>
+      <div className="text-xs font-medium uppercase tracking-wider text-slate-500">
+        {label}
+        {tooltip && <InfoTooltip text={tooltip} />}
+      </div>
       <div className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono-num">{value}</div>
       {detail && <div className="mt-1 text-xs text-slate-500 leading-snug">{detail}</div>}
     </div>

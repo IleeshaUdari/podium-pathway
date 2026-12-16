@@ -67,7 +67,7 @@ export const OverviewPage: React.FC = () => {
               Anthropometry · Physical Benchmark Engine
             </div>
             <h3 className="mt-2 font-editorial text-xl font-semibold text-slate-900">
-              Where Physical Morphology Matters—and Where It Does Not
+              Where Physical Morphology Matters and Where It Does Not
             </h3>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
               Across {sep?.total_qualified_sports ?? 42} qualified sports (N &ge; 30 medallists),

@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { Check, XCircle } from "lucide-react";
 import { api } from "../api/client";
+import { InfoTooltip } from "../components/Badges";
 
 export const SeparationPage: React.FC = () => {
   const { data, isLoading } = useQuery({
@@ -45,7 +46,9 @@ export const SeparationPage: React.FC = () => {
           Where Physical Morphology Separates Medallists vs. Non-Medallists
         </h2>
         <p className="mt-1 text-sm text-slate-600 max-w-3xl">
-          Ranked by Composite Anthropometric Separation Index (CASI) combining 5-fold athlete-grouped CV ROC-AUC and peak Cliff&apos;s |&delta;| across {data.total_qualified_cohorts} qualified Sport &times; Sex cohorts (N &ge; 30).
+          Ranked by Composite Anthropometric Separation Index (CASI)
+          <InfoTooltip text="0–1 score measuring how strongly physical size and age separate medallists from non-medallists in each sport." />{" "}
+          combining 5-fold athlete-grouped CV ROC-AUC and peak Cliff&apos;s |&delta;| across {data.total_qualified_cohorts} qualified Sport &times; Sex cohorts (N &ge; 30).
         </p>
       </header>
 

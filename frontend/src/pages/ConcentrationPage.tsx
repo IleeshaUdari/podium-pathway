@@ -146,12 +146,14 @@ export const ConcentrationPage: React.FC = () => {
             />
             <KpiCard
               label="Herfindahl-Hirschman Index"
+              tooltip="Concentration score (0–10,000). Lower HHI means medals are spread across more nations; higher HHI means fewer nations dominate."
               value={latest?.hhi_10000.toFixed(1) ?? "0"}
               detail={`Effective nations (1/HHI): ${latest?.effective_medalling_nations.toFixed(1)}`}
               accent="gold"
             />
             <KpiCard
               label="Openness (NOC Conversion)"
+              tooltip="Percentage of participating nations that won at least one medal (Medalling NOCs divided by Participating NOCs)."
               value={`${latest?.noc_medal_conversion_pct.toFixed(1)}%`}
               detail={`${latest?.first_time_window_medalling_nocs ?? 0} new-in-window NOCs in ${latest?.games_year}`}
               accent="teal"
