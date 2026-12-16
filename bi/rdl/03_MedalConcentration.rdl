@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PodiumPathwayDB">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=PodiumPathwayDB;Integrated Security=SSPI</ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>Integrated</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dsMedalConcentration">
+      <Query>
+        <DataSourceName>PodiumPathwayDB</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>rpt.usp_MedalConcentration</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@Season"><Value>=Parameters!Season.Value</Value></QueryParameter>
+          <QueryParameter Name="@MedalScope"><Value>=Parameters!MedalScope.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="GamesName"><DataField>GamesName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="GamesYear"><DataField>GamesYear</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="Season"><DataField>Season</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="HostCity"><DataField>HostCity</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="DistinctParticipatingNOCs"><DataField>DistinctParticipatingNOCs</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="DistinctMedallingNOCs"><DataField>DistinctMedallingNOCs</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="TotalDeduplicatedMedals"><DataField>TotalDeduplicatedMedals</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="Top5SharePct"><DataField>Top5SharePct</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="HHI_10000"><DataField>HHI_10000</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="EffectiveMedallingNations"><DataField>EffectiveMedallingNations</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="NOCMedalConversionPct"><DataField>NOCMedalConversionPct</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Chart Name="chtGreyscaleConcentration">
+            <ChartCategoryHierarchy>
+              <ChartMembers>
+                <ChartMember>
+                  <Group Name="chtCatGames"><GroupExpressions><GroupExpression>=Fields!GamesYear.Value</GroupExpression></GroupExpressions></Group>
+                  <SortExpressions><SortExpression><Value>=Fields!GamesYear.Value</Value></SortExpression></SortExpressions>
+                  <Label>=Fields!GamesName.Value</Label>
+                </ChartMember>
+              </ChartMembers>
+            </ChartCategoryHierarchy>
+            <ChartSeriesHierarchy>
+              <ChartMembers>
+                <ChartMember><Label>Top-5 NOC Share (%)</Label></ChartMember>
+                <ChartMember><Label>NOC Conversion Rate (%)</Label></ChartMember>
+              </ChartMembers>
+            </ChartSeriesHierarchy>
+            <ChartData>
+              <ChartSeriesCollection>
+                <ChartSeries Name="Top5SharePct">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Fields!Top5SharePct.Value</Y></ChartDataPointValues>
+                      <ChartMarker><Type>Square</Type><Size>6pt</Size></ChartMarker>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Line</Type>
+                  <Style>
+                    <Border><Color>#000000</Color><Style>Solid</Style><Width>2.5pt</Width></Border>
+                  </Style>
+                </ChartSeries>
+                <ChartSeries Name="NOCMedalConversionPct">
+                  <ChartDataPoints>
+                    <ChartDataPoint>
+                      <ChartDataPointValues><Y>=Fields!NOCMedalConversionPct.Value</Y></ChartDataPointValues>
+                      <ChartMarker><Type>Circle</Type><Size>6pt</Size></ChartMarker>
+                    </ChartDataPoint>
+                  </ChartDataPoints>
+                  <Type>Line</Type>
+                  <Style>
+                    <Border><Color>#666666</Color><Style>Dashed</Style><Width>2pt</Width></Border>
+                  </Style>
+                </ChartSeries>
+              </ChartSeriesCollection>
+            </ChartData>
+            <ChartAreas>
+              <ChartArea Name="Default">
+                <ChartCategoryAxes>
+                  <ChartAxis Name="Primary"><Style><FontSize>8pt</FontSize></Style></ChartAxis>
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                  <ChartAxis Name="Primary"><Style><FontSize>8pt</FontSize><Format>0'%'</Format></Style><Minimum>0</Minimum><Maximum>80</Maximum></ChartAxis>
+                </ChartValueAxes>
+              </ChartArea>
+            </ChartAreas>
+            <ChartLegends>
+              <ChartLegend Name="Default"><Position>BottomCenter</Position></ChartLegend>
+            </ChartLegends>
+            <ChartTitles>
+              <ChartTitle Name="Default">
+                <Caption>Greyscale-Safe Concentration vs. Podium Openness (Solid Square = Top-5 Share %, Dashed Circle = NOC Conversion %)</Caption>
+                <Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style>
+              </ChartTitle>
+            </ChartTitles>
+            <Palette>GrayScale</Palette>
+            <DataSetName>dsMedalConcentration</DataSetName>
+            <Top>0.1in</Top><Left>0.1in</Left><Height>2.6in</Height><Width>8.8in</Width>
+          </Chart>
+          <Tablix Name="tblConcentration">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>1.3in</Width></TablixColumn>
+                <TablixColumn><Width>1.2in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>1.0in</Width></TablixColumn>
+                <TablixColumn><Width>1.0in</Width></TablixColumn>
+                <TablixColumn><Width>1.1in</Width></TablixColumn>
+                <TablixColumn><Width>1.4in</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.32in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="cGames"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Games</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cCity"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Host City</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cPart"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Part. NOCs</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cMedNoc"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Med. NOCs</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cMedTot"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Medals</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cTop5"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Top-5 %</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cHHI"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>HHI (0–10k)</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="cConv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Openness Conv. %</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#111827</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.26in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="vGames"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!GamesName.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vCity"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!HostCity.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vPart"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DistinctParticipatingNOCs.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vMedNoc"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DistinctMedallingNOCs.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vMedTot"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TotalDeduplicatedMedals.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vTop5"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=FormatNumber(Fields!Top5SharePct.Value, 2) &amp; "%"</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vHHI"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=FormatNumber(Fields!HHI_10000.Value, 1)</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="vConv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=FormatNumber(Fields!NOCMedalConversionPct.Value, 2) &amp; "%"</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#D1D5DB</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+                <TablixMember><Group Name="ConcDetails" /></TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>dsMedalConcentration</DataSetName>
+            <NoRowsMessage>No medal concentration data matched the selected Season and Medal Scope.</NoRowsMessage>
+            <Top>2.85in</Top><Left>0.1in</Left><Height>0.58in</Height><Width>8.8in</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>3.7in</Height>
+      </Body>
+      <Width>9.0in</Width>
+      <Page>
+        <PageHeader>
+          <Height>0.75in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtHdrTitle"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Podium Pathway NOC Audit — Medal Concentration &amp; Podium Openness</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.08in</Top><Left>0.1in</Left><Height>0.32in</Height><Width>8.8in</Width></Textbox>
+            <Textbox Name="txtHdrSub"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>="Parameters: Season=" &amp; Parameters!Season.Value &amp; " | Medal Scope=" &amp; Parameters!MedalScope.Value &amp; " (Team-Event Deduplicated)"</Value><Style><FontSize>9pt</FontSize><Color>#475569</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.42in</Top><Left>0.1in</Left><Height>0.25in</Height><Width>8.8in</Width></Textbox>
+          </ReportItems>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.48in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtFtrSrc"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Source: PodiumPathwayDB (Griffin 2018 Figshare DOI 10.6084/m9.figshare.6121274.v1). Team medals counted once per NOC.</Value><Style><FontSize>8pt</FontSize><Color>#64748B</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.08in</Top><Left>0.1in</Left><Height>0.3in</Height><Width>6.8in</Width></Textbox>
+            <Textbox Name="txtFtrPg"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>0.08in</Top><Left>7.0in</Left><Height>0.3in</Height><Width>1.9in</Width></Textbox>
+          </ReportItems>
+        </PageFooter>
+        <PageHeight>8.5in</PageHeight><PageWidth>11in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Season">
+      <DataType>String</DataType><DefaultValue><Values><Value>Summer</Value></Values></DefaultValue><Prompt>Olympic Season</Prompt>
+      <ValidValues><ParameterValues><ParameterValue><Value>Summer</Value><Label>Summer</Label></ParameterValue><ParameterValue><Value>Winter</Value><Label>Winter</Label></ParameterValue></ParameterValues></ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="MedalScope">
+      <DataType>String</DataType><DefaultValue><Values><Value>ALL</Value></Values></DefaultValue><Prompt>Medal Scope</Prompt>
+      <ValidValues><ParameterValues><ParameterValue><Value>ALL</Value><Label>All Medals (Gold, Silver, Bronze)</Label></ParameterValue><ParameterValue><Value>GOLD</Value><Label>Gold Medals Only</Label></ParameterValue></ParameterValues></ValidValues>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

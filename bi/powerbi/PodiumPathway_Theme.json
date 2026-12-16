@@ -1,0 +1,27 @@
+{
+  "name": "Podium Pathway Swiss Sports Intelligence",
+  "dataColors": [
+    "#0F172A",
+    "#B45309",
+    "#0D9488",
+    "#1D4ED8",
+    "#64748B",
+    "#D97706",
+    "#0F766E",
+    "#475569"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#B45309",
+  "good": "#0D9488",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8 }]
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PodiumPathwayDB">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=PodiumPathwayDB;Integrated Security=SSPI</ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>Integrated</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dsGamesOptions">
+      <Query>
+        <DataSourceName>PodiumPathwayDB</DataSourceName>
+        <CommandText>SELECT DISTINCT GamesYear, GamesName FROM dw.DimGames WHERE Season = @Season ORDER BY GamesYear</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@Season">
+            <Value>=Parameters!Season.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="GamesYear"><DataField>GamesYear</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="GamesName"><DataField>GamesName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsSportOptions">
+      <Query>
+        <DataSourceName>PodiumPathwayDB</DataSourceName>
+        <CommandText>
+          SELECT 'All' AS SportValue, 'All Sports' AS SportLabel, 0 AS SortOrd
+          UNION ALL
+          SELECT DISTINCT e.Sport, e.Sport, 1
+          FROM dw.FactResult f
+          INNER JOIN dw.DimGames g ON f.GamesKey = g.GamesKey
+          INNER JOIN dw.DimEvent e ON f.EventKey = e.EventKey
+          WHERE g.Season = @Season AND g.GamesYear BETWEEN @FromYear AND @ToYear
+          ORDER BY SortOrd, SportLabel
+        </CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@Season"><Value>=Parameters!Season.Value</Value></QueryParameter>
+          <QueryParameter Name="@FromYear"><Value>=Parameters!FromYear.Value</Value></QueryParameter>
+          <QueryParameter Name="@ToYear"><Value>=Parameters!ToYear.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="SportValue"><DataField>SportValue</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="SportLabel"><DataField>SportLabel</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsParityStatement">
+      <Query>
+        <DataSourceName>PodiumPathwayDB</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>rpt.usp_ParityStatement</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@Season"><Value>=Parameters!Season.Value</Value></QueryParameter>
+          <QueryParameter Name="@FromYear"><Value>=Parameters!FromYear.Value</Value></QueryParameter>
+          <QueryParameter Name="@ToYear"><Value>=Parameters!ToYear.Value</Value></QueryParameter>
+          <QueryParameter Name="@Sport"><Value>=Parameters!Sport.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="GamesKey"><DataField>GamesKey</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="GamesName"><DataField>GamesName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="GamesYear"><DataField>GamesYear</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="Season"><DataField>Season</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Sport"><DataField>Sport</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="WomenEntered"><DataField>WomenEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="MenEntered"><DataField>MenEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="TotalEntered"><DataField>TotalEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="WomenSharePct"><DataField>WomenSharePct</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+        <Field Name="WomenEventsOpen"><DataField>WomenEventsOpen</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="MenEventsOpen"><DataField>MenEventsOpen</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="ShareChangePctPts"><DataField>ShareChangePctPts</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="tblParityStatement">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>1.3in</Width></TablixColumn>
+                <TablixColumn><Width>1.9in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>1.0in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>1.0in</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.32in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="hdrGames"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Games</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrSport"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Sport (Drill-Through)</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrWomen"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Women</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrMen"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Men</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrShare"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Women %</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrWEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>W Events</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrMEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>M Events</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hdrDelta"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Delta (pp)</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight><PaddingTop>4pt</PaddingTop></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.26in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="txtGames"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!GamesName.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="txtSport">
+                          <CanGrow>true</CanGrow>
+                          <ActionInfo>
+                            <Actions>
+                              <Action>
+                                <Drillthrough>
+                                  <ReportName>02_ParityEventDetail</ReportName>
+                                  <Parameters>
+                                    <Parameter Name="Season"><Value>=Fields!Season.Value</Value></Parameter>
+                                    <Parameter Name="GamesYear"><Value>=Fields!GamesYear.Value</Value></Parameter>
+                                    <Parameter Name="Sport"><Value>=Fields!Sport.Value</Value></Parameter>
+                                  </Parameters>
+                                </Drillthrough>
+                              </Action>
+                            </Actions>
+                          </ActionInfo>
+                          <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Sport.Value</Value><Style><Color>#0F766E</Color><TextDecoration>Underline</TextDecoration></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+                          <Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingLeft>4pt</PaddingLeft></Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtWomen"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!WomenEntered.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtMen"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MenEntered.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtShare"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=FormatNumber(Fields!WomenSharePct.Value, 2) &amp; "%"</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtWEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!WomenEventsOpen.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtMEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MenEventsOpen.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="txtDelta"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=IIF(IsNothing(Fields!ShareChangePctPts.Value), "—", FormatNumber(Fields!ShareChangePctPts.Value, 2))</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+                <TablixMember><Group Name="Details" /></TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>dsParityStatement</DataSetName>
+            <NoRowsMessage>No gender parity rows matched the selected Season, Games range, and Sport combination. Verify that the selected Sport competed in the chosen Olympic season and edition.</NoRowsMessage>
+            <Top>0.1in</Top>
+            <Left>0.1in</Left>
+            <Height>0.58in</Height>
+            <Width>8.8in</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>1.0in</Height>
+      </Body>
+      <Width>9.0in</Width>
+      <Page>
+        <PageHeader>
+          <Height>0.75in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtHeaderTitle">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>Podium Pathway NOC Audit — Gender Parity Statement (1996–2016)</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight><Color>#0F172A</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.08in</Top><Left>0.1in</Left><Height>0.32in</Height><Width>8.8in</Width>
+            </Textbox>
+            <Textbox Name="txtHeaderSub">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Parameters: Season=" &amp; Parameters!Season.Value &amp; " | Years=" &amp; Parameters!FromYear.Value &amp; "–" &amp; Parameters!ToYear.Value &amp; " | Sport=" &amp; Parameters!Sport.Value</Value><Style><FontSize>9pt</FontSize><Color>#475569</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.42in</Top><Left>0.1in</Left><Height>0.25in</Height><Width>8.8in</Width>
+            </Textbox>
+          </ReportItems>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.5in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtFooterSource">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>Source: PodiumPathwayDB (Griffin 2018 Figshare DOI 10.6084/m9.figshare.6121274.v1; historical gaps may exist). Aggregated to Sport/Games; zero PII.</Value><Style><FontSize>8pt</FontSize><Color>#64748B</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.1in</Top><Left>0.1in</Left><Height>0.3in</Height><Width>6.8in</Width>
+            </Textbox>
+            <Textbox Name="txtFooterPage">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value><Style><FontSize>8pt</FontSize><Color>#475569</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+              <Top>0.1in</Top><Left>7.0in</Left><Height>0.3in</Height><Width>1.9in</Width>
+            </Textbox>
+          </ReportItems>
+        </PageFooter>
+        <PageHeight>8.5in</PageHeight>
+        <PageWidth>11in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Season">
+      <DataType>String</DataType>
+      <DefaultValue><Values><Value>Summer</Value></Values></DefaultValue>
+      <Prompt>1. Olympic Season</Prompt>
+      <ValidValues>
+        <ParameterValues>
+          <ParameterValue><Value>Summer</Value><Label>Summer Games</Label></ParameterValue>
+          <ParameterValue><Value>Winter</Value><Label>Winter Games</Label></ParameterValue>
+        </ParameterValues>
+      </ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="FromYear">
+      <DataType>Integer</DataType>
+      <DefaultValue><Values><Value>1996</Value></Values></DefaultValue>
+      <Prompt>2. From Games Year</Prompt>
+      <ValidValues><DataSetReference><DataSetName>dsGamesOptions</DataSetName><ValueField>GamesYear</ValueField><LabelField>GamesName</LabelField></DataSetReference></ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="ToYear">
+      <DataType>Integer</DataType>
+      <DefaultValue><Values><Value>2016</Value></Values></DefaultValue>
+      <Prompt>2b. To Games Year</Prompt>
+      <ValidValues><DataSetReference><DataSetName>dsGamesOptions</DataSetName><ValueField>GamesYear</ValueField><LabelField>GamesName</LabelField></DataSetReference></ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="Sport">
+      <DataType>String</DataType>
+      <DefaultValue><Values><Value>All</Value></Values></DefaultValue>
+      <Prompt>3. Sport (Cascading)</Prompt>
+      <ValidValues><DataSetReference><DataSetName>dsSportOptions</DataSetName><ValueField>SportValue</ValueField><LabelField>SportLabel</LabelField></DataSetReference></ValidValues>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition><ColumnIndex>0</ColumnIndex><RowIndex>0</RowIndex><ParameterName>Season</ParameterName></CellDefinition>
+        <CellDefinition><ColumnIndex>1</ColumnIndex><RowIndex>0</RowIndex><ParameterName>FromYear</ParameterName></CellDefinition>
+        <CellDefinition><ColumnIndex>2</ColumnIndex><RowIndex>0</RowIndex><ParameterName>ToYear</ParameterName></CellDefinition>
+        <CellDefinition><ColumnIndex>3</ColumnIndex><RowIndex>0</RowIndex><ParameterName>Sport</ParameterName></CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+</Report>

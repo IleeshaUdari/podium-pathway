@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily">
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PodiumPathwayDB">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=PodiumPathwayDB;Integrated Security=SSPI</ConnectString>
+      </ConnectionProperties>
+      <rd:SecurityType>Integrated</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dsParityEventDetail">
+      <Query>
+        <DataSourceName>PodiumPathwayDB</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>rpt.usp_ParityEventDrillthrough</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@Season"><Value>=Parameters!Season.Value</Value></QueryParameter>
+          <QueryParameter Name="@GamesYear"><Value>=Parameters!GamesYear.Value</Value></QueryParameter>
+          <QueryParameter Name="@Sport"><Value>=Parameters!Sport.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="GamesName"><DataField>GamesName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="GamesYear"><DataField>GamesYear</DataField><rd:TypeName>System.Int16</rd:TypeName></Field>
+        <Field Name="Season"><DataField>Season</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="Sport"><DataField>Sport</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="EventName"><DataField>EventName</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="EventGenderCategory"><DataField>EventGenderCategory</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+        <Field Name="IsTeamEvent"><DataField>IsTeamEvent</DataField><rd:TypeName>System.Boolean</rd:TypeName></Field>
+        <Field Name="WomenEntered"><DataField>WomenEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="MenEntered"><DataField>MenEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="TotalEntered"><DataField>TotalEntered</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="ParticipatingNOCs"><DataField>ParticipatingNOCs</DataField><rd:TypeName>System.Int32</rd:TypeName></Field>
+        <Field Name="WomenSharePct"><DataField>WomenSharePct</DataField><rd:TypeName>System.Decimal</rd:TypeName></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="tblEventDetail">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>3.6in</Width></TablixColumn>
+                <TablixColumn><Width>0.9in</Width></TablixColumn>
+                <TablixColumn><Width>0.8in</Width></TablixColumn>
+                <TablixColumn><Width>0.8in</Width></TablixColumn>
+                <TablixColumn><Width>0.8in</Width></TablixColumn>
+                <TablixColumn><Width>0.8in</Width></TablixColumn>
+                <TablixColumn><Width>1.0in</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.32in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="hEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Event Name</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hCat"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Category</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hW"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Women</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hM"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Men</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hTot"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hNoc"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>NOCs</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="hPct"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>Women %</Value><Style><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BackgroundColor>#0F172A</BackgroundColor><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.26in</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents><Textbox Name="tEv"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!EventName.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tCat"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!EventGenderCategory.Value</Value></TextRun></TextRuns></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingLeft>4pt</PaddingLeft></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tW"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!WomenEntered.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tM"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MenEntered.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tTot"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TotalEntered.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tNoc"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ParticipatingNOCs.Value</Value><Style><Format>N0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                    <TablixCell><CellContents><Textbox Name="tPct"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=FormatNumber(Fields!WomenSharePct.Value, 2) &amp; "%"</Value></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><Border><Style>Solid</Style><Color>#E2E8F0</Color></Border><PaddingRight>4pt</PaddingRight></Style></Textbox></CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+                <TablixMember><Group Name="EventDetails" /></TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>dsParityEventDetail</DataSetName>
+            <NoRowsMessage>No events matched this Sport, GamesYear, and Season drill-through combination.</NoRowsMessage>
+            <Top>0.1in</Top><Left>0.1in</Left><Height>0.58in</Height><Width>8.7in</Width>
+          </Tablix>
+        </ReportItems>
+        <Height>1.0in</Height>
+      </Body>
+      <Width>9.0in</Width>
+      <Page>
+        <PageHeader>
+          <Height>0.75in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtTitle">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>Podium Pathway — Event-Level Parity Drill-Through</Value><Style><FontSize>14pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.08in</Top><Left>0.1in</Left><Height>0.32in</Height><Width>8.7in</Width>
+            </Textbox>
+            <Textbox Name="txtSub">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Parameters: Sport=" &amp; Parameters!Sport.Value &amp; " | Games=" &amp; Parameters!GamesYear.Value &amp; " " &amp; Parameters!Season.Value</Value><Style><FontSize>9pt</FontSize><Color>#475569</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.42in</Top><Left>0.1in</Left><Height>0.25in</Height><Width>8.7in</Width>
+            </Textbox>
+          </ReportItems>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.45in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="txtSrc">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>Source: PodiumPathwayDB (Griffin 2018 Figshare DOI 10.6084/m9.figshare.6121274.v1).</Value><Style><FontSize>8pt</FontSize><Color>#64748B</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.08in</Top><Left>0.1in</Left><Height>0.28in</Height><Width>6.5in</Width>
+            </Textbox>
+            <Textbox Name="txtPg">
+              <CanGrow>true</CanGrow>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+              <Top>0.08in</Top><Left>6.8in</Left><Height>0.28in</Height><Width>2.0in</Width>
+            </Textbox>
+          </ReportItems>
+        </PageFooter>
+        <PageHeight>8.5in</PageHeight><PageWidth>11in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Season"><DataType>String</DataType><DefaultValue><Values><Value>Summer</Value></Values></DefaultValue><Prompt>Season</Prompt></ReportParameter>
+    <ReportParameter Name="GamesYear"><DataType>Integer</DataType><DefaultValue><Values><Value>2016</Value></Values></DefaultValue><Prompt>Games Year</Prompt></ReportParameter>
+    <ReportParameter Name="Sport"><DataType>String</DataType><DefaultValue><Values><Value>Rowing</Value></Values></DefaultValue><Prompt>Sport</Prompt></ReportParameter>
+  </ReportParameters>
+</Report>

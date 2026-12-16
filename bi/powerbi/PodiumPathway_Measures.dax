@@ -1,0 +1,148 @@
+// ============================================================================
+// Podium Pathway — Power BI DAX Semantic Model Measures (Task 1 & Task 2)
+// Attach to vw_AthleteSportProfileDeduplicated & What-If Parameter tables:
+//   WhatIf_Age (12..60, step 1), WhatIf_Height (135..220, step 1),
+//   WhatIf_Weight (32..160, step 1)
+// ============================================================================
+
+// --- 1. Cohort Sample Sizes & Data Completeness ---
+Total Profiles = COUNTROWS(vw_AthleteSportProfileDeduplicated)
+
+Medallist Sample Size =
+CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+NonMedallist Sample Size =
+CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 0
+)
+
+Medallist Height Sample =
+CALCULATE(
+    COUNT(vw_AthleteSportProfileDeduplicated[HeightCm]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Medallist Weight Sample =
+CALCULATE(
+    COUNT(vw_AthleteSportProfileDeduplicated[WeightKg]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Height Completeness % =
+DIVIDE(
+    COUNT(vw_AthleteSportProfileDeduplicated[HeightCm]),
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    0
+)
+
+Weight Completeness % =
+DIVIDE(
+    COUNT(vw_AthleteSportProfileDeduplicated[WeightKg]),
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    0
+)
+
+// --- 2. Visible Sample-Size Warning Indicator (Threshold: N < 30) ---
+Sample Size Warning =
+VAR MedN = MIN([Medallist Height Sample], [Medallist Weight Sample])
+RETURN
+SWITCH(
+    TRUE(),
+    MedN = 0,  "NO DATA (N=0): Broaden filters or select valid Sport/Sex.",
+    MedN < 15, "INSUFFICIENT SAMPLE (N=" & MedN & " < 15): Quantiles unstable.",
+    MedN < 30, "CAUTION: SMALL SAMPLE (N=" & MedN & " < 30): Interpret with care.",
+    "RELIABLE BENCHMARK (N=" & MedN & " >= 30)"
+)
+
+Sample Warning Color =
+VAR MedN = MIN([Medallist Height Sample], [Medallist Weight Sample])
+RETURN
+IF(MedN < 15, "#DC2626", IF(MedN < 30, "#D97706", "#0D9488"))
+
+// --- 3. Medallist Benchmark Quantiles ---
+Medallist Age Median =
+CALCULATE(
+    MEDIAN(vw_AthleteSportProfileDeduplicated[Age]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Medallist Height P25 =
+CALCULATE(
+    PERCENTILE.INC(vw_AthleteSportProfileDeduplicated[HeightCm], 0.25),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Medallist Height Median =
+CALCULATE(
+    MEDIAN(vw_AthleteSportProfileDeduplicated[HeightCm]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Medallist Height P75 =
+CALCULATE(
+    PERCENTILE.INC(vw_AthleteSportProfileDeduplicated[HeightCm], 0.75),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+Medallist Weight Median =
+CALCULATE(
+    MEDIAN(vw_AthleteSportProfileDeduplicated[WeightKg]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+
+// --- 4. Dynamic What-If Athlete Percentile Positions ---
+WhatIf Age Percentile (Medallists) =
+VAR TargetAge = SELECTEDVALUE(WhatIf_Age[Value], 25)
+VAR Below = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    NOT ISBLANK(vw_AthleteSportProfileDeduplicated[Age]),
+    vw_AthleteSportProfileDeduplicated[Age] < TargetAge
+)
+VAR Equal = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    vw_AthleteSportProfileDeduplicated[Age] = TargetAge
+)
+VAR TotalN = CALCULATE(
+    COUNT(vw_AthleteSportProfileDeduplicated[Age]),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1
+)
+RETURN DIVIDE(Below + 0.5 * Equal, TotalN)
+
+WhatIf Height Percentile (Medallists) =
+VAR TargetHt = SELECTEDVALUE(WhatIf_Height[Value], 180)
+VAR Below = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    NOT ISBLANK(vw_AthleteSportProfileDeduplicated[HeightCm]),
+    vw_AthleteSportProfileDeduplicated[HeightCm] < TargetHt
+)
+VAR Equal = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    vw_AthleteSportProfileDeduplicated[HeightCm] = TargetHt
+)
+RETURN DIVIDE(Below + 0.5 * Equal, [Medallist Height Sample])
+
+WhatIf Weight Percentile (Medallists) =
+VAR TargetWt = SELECTEDVALUE(WhatIf_Weight[Value], 74)
+VAR Below = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    NOT ISBLANK(vw_AthleteSportProfileDeduplicated[WeightKg]),
+    vw_AthleteSportProfileDeduplicated[WeightKg] < TargetWt
+)
+VAR Equal = CALCULATE(
+    COUNTROWS(vw_AthleteSportProfileDeduplicated),
+    vw_AthleteSportProfileDeduplicated[IsMedallist] = 1,
+    vw_AthleteSportProfileDeduplicated[WeightKg] = TargetWt
+)
+RETURN DIVIDE(Below + 0.5 * Equal, [Medallist Weight Sample])
+
+// --- 5. Team-Deduplicated NOC Medal Totals ---
+Deduplicated NOC Medals = COUNTROWS(vw_TeamDeduplicatedMedals)
