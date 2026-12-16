@@ -1,0 +1,51 @@
+name: Podium Pathway CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-and-ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python dependencies
+        run: uv pip install --system -e ".[dev]"
+      - name: Lint Python with Ruff
+        run: ruff check backend ml scripts
+      - name: Run ML unit & leakage tests
+        run: pytest ml/tests -v
+      - name: Validate RDL 2016 XML schemas & Power BI theme
+        run: |
+          python -c "
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          for p in sorted(Path('bi/rdl').glob('*.rdl')):
+              ET.parse(p)
+          json.loads(Path('bi/powerbi/PodiumPathway_Theme.json').read_text())
+          print('RDL & BI JSON validation passed')
+          "
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install npm dependencies
+        run: npm ci
+      - name: TypeScript strict check
+        run: npx tsc --noEmit
+      - name: Production Vite build
+        run: npm run build
