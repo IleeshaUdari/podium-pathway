@@ -1,0 +1,624 @@
+{
+  "parity": {
+    "Summer": {
+      "women_share_pct": {
+        "start_value": 36.343,
+        "end_value": 45.463,
+        "net_change": 9.121,
+        "slope_per_year": 0.4589,
+        "slope_per_olympiad": 1.8355,
+        "r_squared": 0.9681,
+        "ols_p_value": 0.0004,
+        "kendall_tau": 1.0,
+        "kendall_p_value": 0.0028
+      },
+      "women_events_open": {
+        "start_value": 105.0,
+        "end_value": 145.0,
+        "net_change": 40.0,
+        "slope_per_year": 1.7071,
+        "slope_per_olympiad": 6.8286,
+        "r_squared": 0.8337,
+        "ols_p_value": 0.011,
+        "kendall_tau": 1.0,
+        "kendall_p_value": 0.0028
+      },
+      "series": [
+        {
+          "Season": "Summer",
+          "GamesYear": 1996,
+          "GamesName": "1996 Summer",
+          "WomenEntered": 5008.0,
+          "TotalEntered": 13780,
+          "WomenSharePct": 36.34252539912917,
+          "WomenEventsOpen": 105,
+          "MenEventsOpen": 174
+        },
+        {
+          "Season": "Summer",
+          "GamesYear": 2000,
+          "GamesName": "2000 Summer",
+          "WomenEntered": 5431.0,
+          "TotalEntered": 13821,
+          "WomenSharePct": 39.29527530569423,
+          "WomenEventsOpen": 128,
+          "MenEventsOpen": 180
+        },
+        {
+          "Season": "Summer",
+          "GamesYear": 2004,
+          "GamesName": "2004 Summer",
+          "WomenEntered": 5546.0,
+          "TotalEntered": 13443,
+          "WomenSharePct": 41.255672097002154,
+          "WomenEventsOpen": 132,
+          "MenEventsOpen": 176
+        },
+        {
+          "Season": "Summer",
+          "GamesYear": 2008,
+          "GamesName": "2008 Summer",
+          "WomenEntered": 5816.0,
+          "TotalEntered": 13602,
+          "WomenSharePct": 42.75841787972357,
+          "WomenEventsOpen": 135,
+          "MenEventsOpen": 175
+        },
+        {
+          "Season": "Summer",
+          "GamesYear": 2012,
+          "GamesName": "2012 Summer",
+          "WomenEntered": 5815.0,
+          "TotalEntered": 12920,
+          "WomenSharePct": 45.0077399380805,
+          "WomenEventsOpen": 140,
+          "MenEventsOpen": 170
+        },
+        {
+          "Season": "Summer",
+          "GamesYear": 2016,
+          "GamesName": "2016 Summer",
+          "WomenEntered": 6223.0,
+          "TotalEntered": 13688,
+          "WomenSharePct": 45.46317942723554,
+          "WomenEventsOpen": 145,
+          "MenEventsOpen": 170
+        }
+      ]
+    },
+    "Winter": {
+      "women_share_pct": {
+        "start_value": 38.391,
+        "end_value": 41.362,
+        "net_change": 2.971,
+        "slope_per_year": 0.235,
+        "slope_per_olympiad": 0.9398,
+        "r_squared": 0.8401,
+        "ols_p_value": 0.0286,
+        "kendall_tau": 0.8,
+        "kendall_p_value": 0.0833
+      },
+      "women_events_open": {
+        "start_value": 31.0,
+        "end_value": 48.0,
+        "net_change": 17.0,
+        "slope_per_year": 0.95,
+        "slope_per_olympiad": 3.8,
+        "r_squared": 0.9328,
+        "ols_p_value": 0.0075,
+        "kendall_tau": 1.0,
+        "kendall_p_value": 0.0167
+      },
+      "series": [
+        {
+          "Season": "Winter",
+          "GamesYear": 1998,
+          "GamesName": "1998 Winter",
+          "WomenEntered": 1384.0,
+          "TotalEntered": 3605,
+          "WomenSharePct": 38.391123439667126,
+          "WomenEventsOpen": 31,
+          "MenEventsOpen": 39
+        },
+        {
+          "Season": "Winter",
+          "GamesYear": 2002,
+          "GamesName": "2002 Winter",
+          "WomenEntered": 1582.0,
+          "TotalEntered": 4109,
+          "WomenSharePct": 38.500851788756385,
+          "WomenEventsOpen": 36,
+          "MenEventsOpen": 44
+        },
+        {
+          "Season": "Winter",
+          "GamesYear": 2006,
+          "GamesName": "2006 Winter",
+          "WomenEntered": 1757.0,
+          "TotalEntered": 4382,
+          "WomenSharePct": 40.09584664536741,
+          "WomenEventsOpen": 39,
+          "MenEventsOpen": 47
+        },
+        {
+          "Season": "Winter",
+          "GamesYear": 2010,
+          "GamesName": "2010 Winter",
+          "WomenEntered": 1847.0,
+          "TotalEntered": 4402,
+          "WomenSharePct": 41.95820081781009,
+          "WomenEventsOpen": 40,
+          "MenEventsOpen": 48
+        },
+        {
+          "Season": "Winter",
+          "GamesYear": 2014,
+          "GamesName": "2014 Winter",
+          "WomenEntered": 2023.0,
+          "TotalEntered": 4891,
+          "WomenSharePct": 41.361684727049685,
+          "WomenEventsOpen": 48,
+          "MenEventsOpen": 55
+        }
+      ]
+    }
+  },
+  "concentration": {
+    "Summer_ALL": {
+      "hhi_10000": {
+        "start_value": 442.872,
+        "end_value": 417.575,
+        "net_change": -25.297,
+        "slope_per_year": -0.2999,
+        "slope_per_olympiad": -1.1994,
+        "r_squared": 0.0233,
+        "ols_p_value": 0.7729,
+        "kendall_tau": -0.0667,
+        "kendall_p_value": 1.0
+      },
+      "top5_share_pct": {
+        "start_value": 38.005,
+        "end_value": 36.588,
+        "net_change": -1.417,
+        "slope_per_year": -0.0097,
+        "slope_per_olympiad": -0.0386,
+        "r_squared": 0.0044,
+        "ols_p_value": 0.9009,
+        "kendall_tau": 0.2,
+        "kendall_p_value": 0.7194
+      },
+      "medalling_nocs": {
+        "start_value": 79.0,
+        "end_value": 86.0,
+        "net_change": 7.0,
+        "slope_per_year": 0.4429,
+        "slope_per_olympiad": 1.7714,
+        "r_squared": 0.468,
+        "ols_p_value": 0.1339,
+        "kendall_tau": 0.5521,
+        "kendall_p_value": 0.126
+      },
+      "noc_conversion_pct": {
+        "start_value": 40.102,
+        "end_value": 41.546,
+        "net_change": 1.444,
+        "slope_per_year": 0.1211,
+        "slope_per_olympiad": 0.4844,
+        "r_squared": 0.2206,
+        "ols_p_value": 0.3472,
+        "kendall_tau": 0.3333,
+        "kendall_p_value": 0.4694
+      },
+      "series": [
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 1996,
+          "GamesName": "1996 Summer",
+          "ParticipatingNOCs": 197,
+          "MedallingNOCs": 79,
+          "TotalMedals": 842.0,
+          "Top5SharePct": 38.00475059382423,
+          "HHI_10000": 442.87157034771803,
+          "NOCMedalConversionPct": 40.101522842639596
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 2000,
+          "GamesName": "2000 Summer",
+          "ParticipatingNOCs": 200,
+          "MedallingNOCs": 80,
+          "TotalMedals": 927.0,
+          "Top5SharePct": 38.18770226537217,
+          "HHI_10000": 423.10919333573025,
+          "NOCMedalConversionPct": 40.0
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 2004,
+          "GamesName": "2004 Summer",
+          "ParticipatingNOCs": 201,
+          "MedallingNOCs": 74,
+          "TotalMedals": 927.0,
+          "Top5SharePct": 38.07982740021575,
+          "HHI_10000": 433.9315908109696,
+          "NOCMedalConversionPct": 36.81592039800995
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 2008,
+          "GamesName": "2008 Summer",
+          "ParticipatingNOCs": 204,
+          "MedallingNOCs": 86,
+          "TotalMedals": 958.0,
+          "Top5SharePct": 39.24843423799582,
+          "HHI_10000": 457.69936497836073,
+          "NOCMedalConversionPct": 42.15686274509804
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 2012,
+          "GamesName": "2012 Summer",
+          "ParticipatingNOCs": 205,
+          "MedallingNOCs": 85,
+          "TotalMedals": 962.0,
+          "Top5SharePct": 39.70893970893971,
+          "HHI_10000": 443.35475728407187,
+          "NOCMedalConversionPct": 41.46341463414634
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Summer",
+          "GamesYear": 2016,
+          "GamesName": "2016 Summer",
+          "ParticipatingNOCs": 207,
+          "MedallingNOCs": 86,
+          "TotalMedals": 973.0,
+          "Top5SharePct": 36.58787255909558,
+          "HHI_10000": 417.5746174459635,
+          "NOCMedalConversionPct": 41.54589371980676
+        }
+      ]
+    },
+    "Winter_ALL": {
+      "hhi_10000": {
+        "start_value": 745.515,
+        "end_value": 633.956,
+        "net_change": -111.559,
+        "slope_per_year": -8.0516,
+        "slope_per_olympiad": -32.2062,
+        "r_squared": 0.5207,
+        "ols_p_value": 0.1688,
+        "kendall_tau": -0.6,
+        "kendall_p_value": 0.2333
+      },
+      "top5_share_pct": {
+        "start_value": 50.0,
+        "end_value": 46.102,
+        "net_change": -3.898,
+        "slope_per_year": -0.2941,
+        "slope_per_olympiad": -1.1762,
+        "r_squared": 0.3146,
+        "ols_p_value": 0.3253,
+        "kendall_tau": -0.4,
+        "kendall_p_value": 0.4833
+      },
+      "medalling_nocs": {
+        "start_value": 24.0,
+        "end_value": 26.0,
+        "net_change": 2.0,
+        "slope_per_year": 0.15,
+        "slope_per_olympiad": 0.6,
+        "r_squared": 0.75,
+        "ols_p_value": 0.0577,
+        "kendall_tau": 0.7746,
+        "kendall_p_value": 0.0833
+      },
+      "noc_conversion_pct": {
+        "start_value": 33.333,
+        "end_value": 29.213,
+        "net_change": -4.12,
+        "slope_per_year": -0.1925,
+        "slope_per_olympiad": -0.7701,
+        "r_squared": 0.5598,
+        "ols_p_value": 0.1458,
+        "kendall_tau": -0.6,
+        "kendall_p_value": 0.2333
+      },
+      "series": [
+        {
+          "MedalScope": "ALL",
+          "Season": "Winter",
+          "GamesYear": 1998,
+          "GamesName": "1998 Winter",
+          "ParticipatingNOCs": 72,
+          "MedallingNOCs": 24,
+          "TotalMedals": 202.0,
+          "Top5SharePct": 50.0,
+          "HHI_10000": 745.5151455739638,
+          "NOCMedalConversionPct": 33.333333333333336
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Winter",
+          "GamesYear": 2002,
+          "GamesName": "2002 Winter",
+          "ParticipatingNOCs": 77,
+          "MedallingNOCs": 24,
+          "TotalMedals": 234.0,
+          "Top5SharePct": 55.12820512820513,
+          "HHI_10000": 828.7676236394184,
+          "NOCMedalConversionPct": 31.16883116883117
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Winter",
+          "GamesYear": 2006,
+          "GamesName": "2006 Winter",
+          "ParticipatingNOCs": 79,
+          "MedallingNOCs": 26,
+          "TotalMedals": 252.0,
+          "Top5SharePct": 48.80952380952381,
+          "HHI_10000": 703.2627865961201,
+          "NOCMedalConversionPct": 32.91139240506329
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Winter",
+          "GamesYear": 2010,
+          "GamesName": "2010 Winter",
+          "ParticipatingNOCs": 82,
+          "MedallingNOCs": 26,
+          "TotalMedals": 258.0,
+          "Top5SharePct": 51.16279069767442,
+          "HHI_10000": 729.8239288504302,
+          "NOCMedalConversionPct": 31.70731707317073
+        },
+        {
+          "MedalScope": "ALL",
+          "Season": "Winter",
+          "GamesYear": 2014,
+          "GamesName": "2014 Winter",
+          "ParticipatingNOCs": 89,
+          "MedallingNOCs": 26,
+          "TotalMedals": 295.0,
+          "Top5SharePct": 46.101694915254235,
+          "HHI_10000": 633.955759839126,
+          "NOCMedalConversionPct": 29.213483146067414
+        }
+      ]
+    },
+    "Summer_GOLD": {
+      "hhi_10000": {
+        "start_value": 586.457,
+        "end_value": 545.258,
+        "net_change": -41.199,
+        "slope_per_year": 1.9725,
+        "slope_per_olympiad": 7.8899,
+        "r_squared": 0.0623,
+        "ols_p_value": 0.6335,
+        "kendall_tau": 0.0667,
+        "kendall_p_value": 1.0
+      },
+      "top5_share_pct": {
+        "start_value": 44.649,
+        "end_value": 43.974,
+        "net_change": -0.676,
+        "slope_per_year": 0.177,
+        "slope_per_olympiad": 0.7081,
+        "r_squared": 0.1932,
+        "ols_p_value": 0.3831,
+        "kendall_tau": 0.3333,
+        "kendall_p_value": 0.4694
+      },
+      "medalling_nocs": {
+        "start_value": 53.0,
+        "end_value": 59.0,
+        "net_change": 6.0,
+        "slope_per_year": 0.25,
+        "slope_per_olympiad": 1.0,
+        "r_squared": 0.5676,
+        "ols_p_value": 0.0837,
+        "kendall_tau": 0.4667,
+        "kendall_p_value": 0.2722
+      },
+      "noc_conversion_pct": {
+        "start_value": 26.904,
+        "end_value": 28.502,
+        "net_change": 1.599,
+        "slope_per_year": 0.058,
+        "slope_per_olympiad": 0.232,
+        "r_squared": 0.2146,
+        "ols_p_value": 0.3549,
+        "kendall_tau": 0.3333,
+        "kendall_p_value": 0.4694
+      },
+      "series": [
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 1996,
+          "GamesName": "1996 Summer",
+          "ParticipatingNOCs": 197,
+          "MedallingNOCs": 53,
+          "TotalMedals": 271.0,
+          "Top5SharePct": 44.64944649446495,
+          "HHI_10000": 586.4571560844769,
+          "NOCMedalConversionPct": 26.903553299492387
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 2000,
+          "GamesName": "2000 Summer",
+          "ParticipatingNOCs": 200,
+          "MedallingNOCs": 52,
+          "TotalMedals": 300.0,
+          "Top5SharePct": 42.0,
+          "HHI_10000": 537.7777777777778,
+          "NOCMedalConversionPct": 26.0
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 2004,
+          "GamesName": "2004 Summer",
+          "ParticipatingNOCs": 201,
+          "MedallingNOCs": 56,
+          "TotalMedals": 301.0,
+          "Top5SharePct": 42.857142857142854,
+          "HHI_10000": 520.8551781989157,
+          "NOCMedalConversionPct": 27.860696517412936
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 2008,
+          "GamesName": "2008 Summer",
+          "ParticipatingNOCs": 204,
+          "MedallingNOCs": 55,
+          "TotalMedals": 302.0,
+          "Top5SharePct": 48.01324503311258,
+          "HHI_10000": 654.5765536599279,
+          "NOCMedalConversionPct": 26.96078431372549
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 2012,
+          "GamesName": "2012 Summer",
+          "ParticipatingNOCs": 205,
+          "MedallingNOCs": 54,
+          "TotalMedals": 302.0,
+          "Top5SharePct": 49.66887417218543,
+          "HHI_10000": 653.9186877768524,
+          "NOCMedalConversionPct": 26.341463414634145
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Summer",
+          "GamesYear": 2016,
+          "GamesName": "2016 Summer",
+          "ParticipatingNOCs": 207,
+          "MedallingNOCs": 59,
+          "TotalMedals": 307.0,
+          "Top5SharePct": 43.97394136807818,
+          "HHI_10000": 545.2577746182981,
+          "NOCMedalConversionPct": 28.502415458937197
+        }
+      ]
+    },
+    "Winter_GOLD": {
+      "hhi_10000": {
+        "start_value": 995.767,
+        "end_value": 758.086,
+        "net_change": -237.682,
+        "slope_per_year": -13.209,
+        "slope_per_olympiad": -52.836,
+        "r_squared": 0.8133,
+        "ols_p_value": 0.0364,
+        "kendall_tau": -0.8,
+        "kendall_p_value": 0.0833
+      },
+      "top5_share_pct": {
+        "start_value": 61.194,
+        "end_value": 51.515,
+        "net_change": -9.679,
+        "slope_per_year": -0.5573,
+        "slope_per_olympiad": -2.2294,
+        "r_squared": 0.7335,
+        "ols_p_value": 0.0639,
+        "kendall_tau": -0.8,
+        "kendall_p_value": 0.0833
+      },
+      "medalling_nocs": {
+        "start_value": 15.0,
+        "end_value": 21.0,
+        "net_change": 6.0,
+        "slope_per_year": 0.325,
+        "slope_per_olympiad": 1.3,
+        "r_squared": 0.8989,
+        "ols_p_value": 0.0141,
+        "kendall_tau": 0.9487,
+        "kendall_p_value": 0.023
+      },
+      "noc_conversion_pct": {
+        "start_value": 20.833,
+        "end_value": 23.596,
+        "net_change": 2.762,
+        "slope_per_year": 0.133,
+        "slope_per_olympiad": 0.5318,
+        "r_squared": 0.5704,
+        "ols_p_value": 0.1399,
+        "kendall_tau": 0.6,
+        "kendall_p_value": 0.2333
+      },
+      "series": [
+        {
+          "MedalScope": "GOLD",
+          "Season": "Winter",
+          "GamesYear": 1998,
+          "GamesName": "1998 Winter",
+          "ParticipatingNOCs": 72,
+          "MedallingNOCs": 15,
+          "TotalMedals": 67.0,
+          "Top5SharePct": 61.19402985074627,
+          "HHI_10000": 995.7674314992203,
+          "NOCMedalConversionPct": 20.833333333333332
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Winter",
+          "GamesYear": 2002,
+          "GamesName": "2002 Winter",
+          "ParticipatingNOCs": 77,
+          "MedallingNOCs": 18,
+          "TotalMedals": 80.0,
+          "Top5SharePct": 58.75,
+          "HHI_10000": 915.625,
+          "NOCMedalConversionPct": 23.376623376623378
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Winter",
+          "GamesYear": 2006,
+          "GamesName": "2006 Winter",
+          "ParticipatingNOCs": 79,
+          "MedallingNOCs": 18,
+          "TotalMedals": 84.0,
+          "Top5SharePct": 52.38095238095238,
+          "HHI_10000": 807.8231292517008,
+          "NOCMedalConversionPct": 22.78481012658228
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Winter",
+          "GamesYear": 2010,
+          "GamesName": "2010 Winter",
+          "ParticipatingNOCs": 82,
+          "MedallingNOCs": 19,
+          "TotalMedals": 86.0,
+          "Top5SharePct": 55.81395348837209,
+          "HHI_10000": 862.628447809627,
+          "NOCMedalConversionPct": 23.170731707317074
+        },
+        {
+          "MedalScope": "GOLD",
+          "Season": "Winter",
+          "GamesYear": 2014,
+          "GamesName": "2014 Winter",
+          "ParticipatingNOCs": 89,
+          "MedallingNOCs": 21,
+          "TotalMedals": 99.0,
+          "Top5SharePct": 51.515151515151516,
+          "HHI_10000": 758.0859096010615,
+          "NOCMedalConversionPct": 23.59550561797753
+        }
+      ]
+    }
+  }
+}

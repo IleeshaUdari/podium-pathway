@@ -1,0 +1,483 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-16T10:44:55.994192+00:00",
+  "dataset": {
+    "source_view": "dw.vw_AthleteSportProfileDeduplicated",
+    "total_profiles": 76514,
+    "unique_athletes": 53199,
+    "global_medallist_rate": 0.1703,
+    "train_1996_2012_rows": 62583,
+    "holdout_2014_2016_rows": 13931,
+    "holdout_medallist_rate": 0.1686
+  },
+  "validation_protocol": {
+    "cv_strategy": "5-fold StratifiedGroupKFold grouped by SourceAthleteID (0% athlete overlap verified)",
+    "temporal_holdout": "Train on 1996-2012; test on 2014 (Sochi) + 2016 (Rio)",
+    "calibration_selected": "sigmoid"
+  },
+  "winning_model": "HistGradientBoosting",
+  "calibration_comparison": {
+    "sigmoid": {
+      "roc_auc": 0.669,
+      "pr_auc": 0.2852,
+      "brier_score": 0.133,
+      "log_loss": 0.4281,
+      "ece": 0.0062
+    },
+    "isotonic": {
+      "roc_auc": 0.669,
+      "pr_auc": 0.2847,
+      "brier_score": 0.133,
+      "log_loss": 0.4282,
+      "ece": 0.0079
+    }
+  },
+  "winning_holdout_metrics": {
+    "roc_auc": 0.669,
+    "pr_auc": 0.2852,
+    "brier_score": 0.133,
+    "log_loss": 0.4281,
+    "ece": 0.0062
+  },
+  "model_comparison": [
+    {
+      "model": "LogisticRegression",
+      "cv_5fold": {
+        "roc_auc": 0.6741,
+        "pr_auc": 0.2828,
+        "brier_score": 0.134,
+        "log_loss": 0.4301,
+        "ece": 0.0047,
+        "fold_roc_auc_std": 0.0069
+      },
+      "temporal_holdout": {
+        "roc_auc": 0.662,
+        "pr_auc": 0.2747,
+        "brier_score": 0.1339,
+        "log_loss": 0.4305,
+        "ece": 0.0092
+      }
+    },
+    {
+      "model": "RandomForest",
+      "cv_5fold": {
+        "roc_auc": 0.6637,
+        "pr_auc": 0.2726,
+        "brier_score": 0.135,
+        "log_loss": 0.4331,
+        "ece": 0.0085,
+        "fold_roc_auc_std": 0.0049
+      },
+      "temporal_holdout": {
+        "roc_auc": 0.655,
+        "pr_auc": 0.2703,
+        "brier_score": 0.1341,
+        "log_loss": 0.4312,
+        "ece": 0.0067
+      }
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_5fold": {
+        "roc_auc": 0.6814,
+        "pr_auc": 0.2959,
+        "brier_score": 0.1332,
+        "log_loss": 0.4277,
+        "ece": 0.0062,
+        "fold_roc_auc_std": 0.0071
+      },
+      "temporal_holdout": {
+        "roc_auc": 0.6682,
+        "pr_auc": 0.2817,
+        "brier_score": 0.1334,
+        "log_loss": 0.4292,
+        "ece": 0.0155
+      }
+    },
+    {
+      "model": "LightGBM",
+      "cv_5fold": {
+        "roc_auc": 0.6713,
+        "pr_auc": 0.2816,
+        "brier_score": 0.1343,
+        "log_loss": 0.4312,
+        "ece": 0.0051,
+        "fold_roc_auc_std": 0.0052
+      },
+      "temporal_holdout": {
+        "roc_auc": 0.6662,
+        "pr_auc": 0.28,
+        "brier_score": 0.1333,
+        "log_loss": 0.4286,
+        "ece": 0.0084
+      }
+    }
+  ],
+  "calibration_curve": [
+    {
+      "mean_predicted_prob": 0.0473,
+      "observed_medallist_rate": 0.0524
+    },
+    {
+      "mean_predicted_prob": 0.0818,
+      "observed_medallist_rate": 0.0804
+    },
+    {
+      "mean_predicted_prob": 0.1013,
+      "observed_medallist_rate": 0.0991
+    },
+    {
+      "mean_predicted_prob": 0.1209,
+      "observed_medallist_rate": 0.1205
+    },
+    {
+      "mean_predicted_prob": 0.1417,
+      "observed_medallist_rate": 0.1444
+    },
+    {
+      "mean_predicted_prob": 0.1652,
+      "observed_medallist_rate": 0.1838
+    },
+    {
+      "mean_predicted_prob": 0.1946,
+      "observed_medallist_rate": 0.1924
+    },
+    {
+      "mean_predicted_prob": 0.2287,
+      "observed_medallist_rate": 0.2218
+    },
+    {
+      "mean_predicted_prob": 0.2723,
+      "observed_medallist_rate": 0.2513
+    },
+    {
+      "mean_predicted_prob": 0.3454,
+      "observed_medallist_rate": 0.3403
+    }
+  ],
+  "raw_input_permutation_importance": [
+    {
+      "feature": "Sport",
+      "auc_drop_mean": 0.13416,
+      "auc_drop_std": 0.0064
+    },
+    {
+      "feature": "WeightKg",
+      "auc_drop_mean": 0.045,
+      "auc_drop_std": 0.00305
+    },
+    {
+      "feature": "HeightCm",
+      "auc_drop_mean": 0.04298,
+      "auc_drop_std": 0.00174
+    },
+    {
+      "feature": "Sex",
+      "auc_drop_mean": 0.04118,
+      "auc_drop_std": 0.00285
+    },
+    {
+      "feature": "Age",
+      "auc_drop_mean": 0.02307,
+      "auc_drop_std": 0.00224
+    },
+    {
+      "feature": "Season",
+      "auc_drop_mean": -1e-05,
+      "auc_drop_std": 0.0
+    }
+  ],
+  "engineered_permutation_importance": [
+    {
+      "feature": "Sport",
+      "auc_drop_mean": 0.11224,
+      "auc_drop_std": 0.00511
+    },
+    {
+      "feature": "MahalanobisDistToMedallist",
+      "auc_drop_mean": 0.03063,
+      "auc_drop_std": 0.00175
+    },
+    {
+      "feature": "SportSexWeightZ",
+      "auc_drop_mean": 0.01591,
+      "auc_drop_std": 0.00163
+    },
+    {
+      "feature": "SportSexHeightZ",
+      "auc_drop_mean": 0.01065,
+      "auc_drop_std": 0.00107
+    },
+    {
+      "feature": "SportSexAgeZ",
+      "auc_drop_mean": 0.0053,
+      "auc_drop_std": 0.00089
+    },
+    {
+      "feature": "Sex",
+      "auc_drop_mean": 0.00352,
+      "auc_drop_std": 0.00118
+    },
+    {
+      "feature": "MissingHeightFlag",
+      "auc_drop_mean": 0.00255,
+      "auc_drop_std": 0.00082
+    },
+    {
+      "feature": "SportSexBmiZ",
+      "auc_drop_mean": 0.0016,
+      "auc_drop_std": 0.00049
+    },
+    {
+      "feature": "HeightCm",
+      "auc_drop_mean": 0.00133,
+      "auc_drop_std": 0.00048
+    },
+    {
+      "feature": "Bmi",
+      "auc_drop_mean": 0.001,
+      "auc_drop_std": 0.00038
+    },
+    {
+      "feature": "Age",
+      "auc_drop_mean": 0.00019,
+      "auc_drop_std": 0.00028
+    },
+    {
+      "feature": "MissingWeightFlag",
+      "auc_drop_mean": 0.00011,
+      "auc_drop_std": 0.00021
+    }
+  ],
+  "per_sport_holdout_auc": [
+    {
+      "sport": "Gymnastics",
+      "holdout_n": 196,
+      "holdout_medallists": 46,
+      "holdout_roc_auc": 0.7114
+    },
+    {
+      "sport": "Cycling",
+      "holdout_n": 513,
+      "holdout_medallists": 75,
+      "holdout_roc_auc": 0.687
+    },
+    {
+      "sport": "Tennis",
+      "holdout_n": 196,
+      "holdout_medallists": 23,
+      "holdout_roc_auc": 0.6764
+    },
+    {
+      "sport": "Bobsleigh",
+      "holdout_n": 172,
+      "holdout_medallists": 20,
+      "holdout_roc_auc": 0.6687
+    },
+    {
+      "sport": "Rowing",
+      "holdout_n": 546,
+      "holdout_medallists": 144,
+      "holdout_roc_auc": 0.6621
+    },
+    {
+      "sport": "Cross Country Skiing",
+      "holdout_n": 298,
+      "holdout_medallists": 42,
+      "holdout_roc_auc": 0.6549
+    },
+    {
+      "sport": "Archery",
+      "holdout_n": 128,
+      "holdout_medallists": 20,
+      "holdout_roc_auc": 0.6514
+    },
+    {
+      "sport": "Judo",
+      "holdout_n": 389,
+      "holdout_medallists": 56,
+      "holdout_roc_auc": 0.6497
+    },
+    {
+      "sport": "Alpine Skiing",
+      "holdout_n": 314,
+      "holdout_medallists": 25,
+      "holdout_roc_auc": 0.6414
+    },
+    {
+      "sport": "Swimming",
+      "holdout_n": 942,
+      "holdout_medallists": 125,
+      "holdout_roc_auc": 0.6383
+    },
+    {
+      "sport": "Boxing",
+      "holdout_n": 283,
+      "holdout_medallists": 51,
+      "holdout_roc_auc": 0.6337
+    },
+    {
+      "sport": "Athletics",
+      "holdout_n": 2269,
+      "holdout_medallists": 174,
+      "holdout_roc_auc": 0.6266
+    },
+    {
+      "sport": "Short Track Speed Skating",
+      "holdout_n": 106,
+      "holdout_medallists": 31,
+      "holdout_roc_auc": 0.6239
+    },
+    {
+      "sport": "Snowboarding",
+      "holdout_n": 237,
+      "holdout_medallists": 28,
+      "holdout_roc_auc": 0.6119
+    },
+    {
+      "sport": "Curling",
+      "holdout_n": 87,
+      "holdout_medallists": 24,
+      "holdout_roc_auc": 0.6058
+    },
+    {
+      "sport": "Speed Skating",
+      "holdout_n": 177,
+      "holdout_medallists": 34,
+      "holdout_roc_auc": 0.6008
+    },
+    {
+      "sport": "Weightlifting",
+      "holdout_n": 255,
+      "holdout_medallists": 45,
+      "holdout_roc_auc": 0.599
+    },
+    {
+      "sport": "Volleyball",
+      "holdout_n": 282,
+      "holdout_medallists": 72,
+      "holdout_roc_auc": 0.5985
+    },
+    {
+      "sport": "Hockey",
+      "holdout_n": 390,
+      "holdout_medallists": 99,
+      "holdout_roc_auc": 0.5973
+    },
+    {
+      "sport": "Sailing",
+      "holdout_n": 380,
+      "holdout_medallists": 45,
+      "holdout_roc_auc": 0.5966
+    },
+    {
+      "sport": "Ice Hockey",
+      "holdout_n": 443,
+      "holdout_medallists": 130,
+      "holdout_roc_auc": 0.595
+    },
+    {
+      "sport": "Rugby Sevens",
+      "holdout_n": 299,
+      "holdout_medallists": 74,
+      "holdout_roc_auc": 0.5898
+    },
+    {
+      "sport": "Diving",
+      "holdout_n": 136,
+      "holdout_medallists": 29,
+      "holdout_roc_auc": 0.5889
+    },
+    {
+      "sport": "Water Polo",
+      "holdout_n": 258,
+      "holdout_medallists": 78,
+      "holdout_roc_auc": 0.5838
+    },
+    {
+      "sport": "Canoeing",
+      "holdout_n": 330,
+      "holdout_medallists": 68,
+      "holdout_roc_auc": 0.5792
+    },
+    {
+      "sport": "Taekwondo",
+      "holdout_n": 126,
+      "holdout_medallists": 32,
+      "holdout_roc_auc": 0.5768
+    },
+    {
+      "sport": "Biathlon",
+      "holdout_n": 204,
+      "holdout_medallists": 42,
+      "holdout_roc_auc": 0.5767
+    },
+    {
+      "sport": "Handball",
+      "holdout_n": 353,
+      "holdout_medallists": 89,
+      "holdout_roc_auc": 0.5756
+    },
+    {
+      "sport": "Equestrianism",
+      "holdout_n": 200,
+      "holdout_medallists": 40,
+      "holdout_roc_auc": 0.568
+    },
+    {
+      "sport": "Synchronized Swimming",
+      "holdout_n": 102,
+      "holdout_medallists": 26,
+      "holdout_roc_auc": 0.5673
+    },
+    {
+      "sport": "Shooting",
+      "holdout_n": 390,
+      "holdout_medallists": 41,
+      "holdout_roc_auc": 0.5358
+    },
+    {
+      "sport": "Fencing",
+      "holdout_n": 245,
+      "holdout_medallists": 57,
+      "holdout_roc_auc": 0.5346
+    },
+    {
+      "sport": "Football",
+      "holdout_n": 473,
+      "holdout_medallists": 106,
+      "holdout_roc_auc": 0.5314
+    },
+    {
+      "sport": "Basketball",
+      "holdout_n": 281,
+      "holdout_medallists": 72,
+      "holdout_roc_auc": 0.5184
+    },
+    {
+      "sport": "Freestyle Skiing",
+      "holdout_n": 262,
+      "holdout_medallists": 30,
+      "holdout_roc_auc": 0.5161
+    },
+    {
+      "sport": "Wrestling",
+      "holdout_n": 346,
+      "holdout_medallists": 72,
+      "holdout_roc_auc": 0.4944
+    },
+    {
+      "sport": "Figure Skating",
+      "holdout_n": 149,
+      "holdout_medallists": 34,
+      "holdout_roc_auc": 0.4826
+    },
+    {
+      "sport": "Badminton",
+      "holdout_n": 172,
+      "holdout_medallists": 23,
+      "holdout_roc_auc": 0.4492
+    }
+  ],
+  "bundle_size_mb": 1.675
+}
