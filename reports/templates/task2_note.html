@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+    @page { size: A4; margin: 14mm 15mm; }
+    body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0f172a; font-size: 9.6pt; line-height: 1.46; margin: 0; }
+    h1 { font-size: 16pt; margin: 0 0 4px 0; color: #0f172a; border-bottom: 2px solid #b45309; padding-bottom: 5px; }
+    h2 { font-size: 11.5pt; margin: 12px 0 5px 0; color: #0f172a; border-left: 3.5px solid #0d9488; padding-left: 7px; }
+    h3 { font-size: 10pt; margin: 8px 0 3px 0; color: #1e293b; }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ul { margin: 3px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-size: 8.5pt; }
+    th { background: #0f172a; color: #ffffff; text-align: left; padding: 4.5px 6px; font-weight: 600; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 4px 6px; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .meta { font-size: 8.2pt; color: #475569; margin-bottom: 10px; }
+    .callout { background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #b45309; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0d9488; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .page-break { page-break-before: always; }
+    figure { margin: 8px 0; text-align: center; page-break-inside: avoid; }
+    figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 4px; }
+    figcaption { font-size: 8pt; color: #475569; margin-top: 3px; }
+    code { font-family: Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+    pre { background: #f8fafc; border: 1px solid #cbd5e1; padding: 7px 9px; font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.35; border-radius: 4px; white-space: pre-wrap; }
+    </style></head><body>
+    <h1>Task 2 Interpretation Note: Gender Parity, Concentration &amp; Openness</h1>
+    <div class="meta">Prepared for: NOC Executive Board &amp; Funding Authority &middot; Scope: 1996–2016 (Team-Medal Deduplicated) &middot; Date: Dec 16, 2026</div>
+
+    <h2>1. Direction of Change Across 1996–2016</h2>
+    <p>Using team-deduplicated NOC medal counts (collapsing 14,420 athlete medal rows to <strong>6,830</strong> independent podium finishes) and full entry rosters (<strong>102,643</strong> rows across 6 Summer and 5 Winter editions), we observe a sharp divergence between gender integration and podium concentration:</p>
+    <table>
+      <thead><tr><th>Dimension (1996–2016)</th><th class="num">Start Value</th><th class="num">End Value</th><th class="num">Net Shift</th><th class="num">OLS p-val</th><th class="num">Kendall &tau;</th></tr></thead>
+      <tbody>
+        <tr><td>Summer Women's Entry Share (%)</td><td class="num">36.34%</td><td class="num">45.46%</td><td class="num">+9.12 pp</td><td class="num">0.0004</td><td class="num">1.000</td></tr>
+        <tr><td>Winter Women's Entry Share (%)</td><td class="num">38.39%</td><td class="num">41.36%</td><td class="num">+2.97 pp</td><td class="num">0.0286</td><td class="num">0.800</td></tr>
+        <tr><td>Summer HHI (All Medals, 0–10k)</td><td class="num">442.9</td><td class="num">417.6</td><td class="num">-25.3</td><td class="num">0.7729</td><td class="num">-0.067</td></tr>
+        <tr><td>Summer Top-5 Share (All Medals)</td><td class="num">38.01%</td><td class="num">36.59%</td><td class="num">-1.42 pp</td><td class="num">0.9009</td><td class="num">0.200</td></tr>
+        <tr><td>Winter HHI (All Medals, 0–10k)</td><td class="num">745.5</td><td class="num">634.0</td><td class="num">-111.6</td><td class="num">0.1688</td><td class="num">-0.600</td></tr>
+        <tr><td>Winter Gold HHI (0–10k)</td><td class="num">995.8</td><td class="num">758.1</td><td class="num">-237.7</td><td class="num">0.0364</td><td class="num">-0.800</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="file:///E:/PeronalProjects/p1/reports/charts/fig_concentration_greyscale.png" style="max-height: 225px;">
+      <figcaption>Figure 1: Greyscale print-safe comparison of Top-5 NOC medal share (solid/dashed) and NOC Medal Conversion Rate openness (dotted).</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+    <h2>2. Two Alternative Explanations for Gender Parity Gains</h2>
+    <p>Summer women's share increased monotonically every Games (+9.12 pp, Kendall &tau; = 1.000, p = 0.0028), while Winter rose +2.97 pp (1998–2014). Two competing mechanisms explain this shift:</p>
+    <ul>
+      <li><strong>Explanation A — IOC Programme Supply Expansion (Institutional Rule Changes):</strong> The IOC systematically added women's disciplines in traditionally male-only sports (e.g., women's weightlifting and pole vault in 2000, wrestling in 2004, boxing in 2012, ski jumping in 2014). Women's Summer events rose from 105 (1996) to 145 (2016), mechanically creating quota slots.</li>
+      <li><strong>Explanation B — National Federation Participation &amp; Funding Investment:</strong> Even within sports that held constant event counts (such as Athletics or Swimming), more NOCs filled full women's qualification quotas due to domestic gender-equity legislation, targeted Olympic Solidarity scholarships, and societal shifts in female sports participation.</li>
+    </ul>
+
+    <h2>3. Two Alternative Explanations for Concentration &amp; Openness Trends</h2>
+    <p>Summer medal concentration remained remarkably flat overall (HHI 442.9 &rarr; 417.6, p = 0.77; Top-5 Share 38.0% &rarr; 36.6%), even as medalling NOCs rose from 79 to 86. By contrast, Winter Gold concentration dropped sharply (HHI 995.8 &rarr; 758.1, p = 0.036; Gold-medalling NOCs 15 &rarr; 21, p = 0.014). Our chosen openness proxy—<strong>NOC Medal Conversion Rate</strong> (Medalling NOCs / Participating NOCs)—rose modestly from 40.1% to 41.5% in Summer and 29.6% to 30.2% in Winter (with caveat that it does not weight by delegation size):</p>
+    <ul>
+      <li><strong>Explanation A — Event-Portfolio Expansion &amp; High-Variance New Disciplines:</strong> Adding freestyle skiing, snowboarding, and short-track events created disciplines with higher race-to-race variance and lower legacy infrastructure barriers than traditional alpine/Nordic endurance, allowing mid-sized NOCs to capture Winter Golds.</li>
+      <li><strong>Explanation B — Strategic Targeting &amp; Resource Concentration by Mid-Sized NOCs:</strong> Rather than broad athletic parity across all sports, mid-sized NOCs increasingly adopted "marginal-gains" targeted funding (focusing state funding onto 2–3 high-ROI medal sports), raising the number of single-sport podium nations while the top-5 superpowers retained ~37% of total Summer medals.</li>
+    </ul>
+
+    <div class="callout-teal">
+      <strong>Governance Recommendation:</strong> The NOC board should evaluate funding ROI using <em>NOC Medal Conversion Rate</em> alongside event-specific entry breadth rather than raw total medal share, recognizing that Summer podium share at the top remains structurally sticky despite broader participation.
+    </div>
+    </body></html>

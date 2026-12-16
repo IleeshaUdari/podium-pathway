@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+    @page { size: A4; margin: 14mm 15mm; }
+    body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0f172a; font-size: 9.6pt; line-height: 1.46; margin: 0; }
+    h1 { font-size: 16pt; margin: 0 0 4px 0; color: #0f172a; border-bottom: 2px solid #b45309; padding-bottom: 5px; }
+    h2 { font-size: 11.5pt; margin: 12px 0 5px 0; color: #0f172a; border-left: 3.5px solid #0d9488; padding-left: 7px; }
+    h3 { font-size: 10pt; margin: 8px 0 3px 0; color: #1e293b; }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ul { margin: 3px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-size: 8.5pt; }
+    th { background: #0f172a; color: #ffffff; text-align: left; padding: 4.5px 6px; font-weight: 600; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 4px 6px; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .meta { font-size: 8.2pt; color: #475569; margin-bottom: 10px; }
+    .callout { background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #b45309; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0d9488; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .page-break { page-break-before: always; }
+    figure { margin: 8px 0; text-align: center; page-break-inside: avoid; }
+    figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 4px; }
+    figcaption { font-size: 8pt; color: #475569; margin-top: 3px; }
+    code { font-family: Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+    pre { background: #f8fafc; border: 1px solid #cbd5e1; padding: 7px 9px; font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.35; border-radius: 4px; white-space: pre-wrap; }
+    </style></head><body>
+    <h1>Task 1 Insight Memo: Physical Profile Separation &amp; Talent Advisory</h1>
+    <div class="meta">Prepared for: NOC Head of Performance &middot; Scope: Atlanta 1996 – Rio 2016 (76,514 deduplicated athlete-sport-Games profiles; zero PII) &middot; Date: Dec 16, 2026</div>
+
+    <h2>1. Executive Summary &amp; Analytical Standard</h2>
+    <p>To replace informal rules of thumb with auditable evidence, we profiled <strong>76,514</strong> deduplicated athlete-sport-Games records across 1996–2016. Deduplicating at the <code>(AthleteKey, Sport, GamesKey)</code> grain prevented multi-event swimmers and gymnasts (42,061 multi-event entries) from distorting sport percentiles. Physical separation between medallists and non-medallists was ranked using the Composite Anthropometric Separation Index (CASI), combining 5-fold athlete-grouped CV ROC-AUC and peak Cliff's |&delta;| across 46 sports meeting the reliability threshold (<em>N</em> &ge; 30 medallists and non-medallists, &ge; 85% completeness).</p>
+
+    <h2>2. Three High-Separation vs. Three Low-Separation Sports</h2>
+    <table>
+      <thead><tr><th>Sport (Tier)</th><th class="num">Med N</th><th class="num">CASI</th><th class="num">CV AUC</th><th class="num">Height &Delta; (&delta;)</th><th class="num">Weight &Delta; (&delta;)</th><th class="num">Age &Delta; (&delta;)</th></tr></thead>
+      <tbody><tr><td><strong>Rhythmic Gymnastics</strong> (High)</td><td class='num'>123</td><td class='num'>0.420</td><td class='num'>0.721</td><td class='num'>+4.0 cm (d=+0.39)</td><td class='num'>+1.0 kg (d=+0.11)</td><td class='num'>-1.0 yr (d=-0.00)</td></tr><tr><td><strong>Alpine Skiing</strong> (High)</td><td class='num'>109</td><td class='num'>0.417</td><td class='num'>0.719</td><td class='num'>+1.0 cm (d=+0.19)</td><td class='num'>+5.0 kg (d=+0.40)</td><td class='num'>+3.0 yr (d=+0.37)</td></tr><tr><td><strong>Luge</strong> (High)</td><td class='num'>48</td><td class='num'>0.409</td><td class='num'>0.691</td><td class='num'>+1.0 cm (d=+0.09)</td><td class='num'>+1.0 kg (d=+0.09)</td><td class='num'>+4.5 yr (d=+0.45)</td></tr><tr><td><strong>Baseball</strong> (Low)</td><td class='num'>276</td><td class='num'>0.011</td><td class='num'>0.436</td><td class='num'>+0.0 cm (d=-0.00)</td><td class='num'>+0.0 kg (d=-0.00)</td><td class='num'>+0.0 yr (d=-0.03)</td></tr><tr><td><strong>Judo</strong> (Low)</td><td class='num'>335</td><td class='num'>0.033</td><td class='num'>0.501</td><td class='num'>+1.0 cm (d=-0.00)</td><td class='num'>+0.0 kg (d=+0.05)</td><td class='num'>+0.0 yr (d=-0.01)</td></tr><tr><td><strong>Weightlifting</strong> (Low)</td><td class='num'>255</td><td class='num'>0.045</td><td class='num'>0.504</td><td class='num'>+0.0 cm (d=-0.06)</td><td class='num'>+0.0 kg (d=-0.00)</td><td class='num'>-1.0 yr (d=-0.04)</td></tr></tbody>
+    </table>
+    <figure>
+      <img src="file:///E:/PeronalProjects/p1/reports/charts/fig_separation_casi.png" style="max-height: 245px;">
+      <figcaption>Figure 1: Composite Anthropometric Separation Index (CASI) across top 8 high-separation and bottom 6 low-separation sports.</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+    <h2>3. Interpretation of Contrasting Sport Regimes</h2>
+    <p><strong>High-Separation Regimes (Rhythmic Gymnastics, Alpine Skiing, Luge):</strong> In <em>Rhythmic Gymnastics</em> (CASI = 0.420), female medallists are +4.0 cm taller (Cliff's &delta; = +0.386, FDR q &lt; 0.001) while maintaining low mass (+1.0 kg), reflecting lever-length advantages in apparatus handling and aesthetic line. In <em>Alpine Skiing</em> (CASI = 0.417) and <em>Luge</em> (CASI = 0.409), medallists are significantly older (+2.0 to +4.5 years, &delta; = 0.37–0.45) and heavier (+3.0 to +5.0 kg in Alpine Skiing), reflecting gravitational momentum on ice/snow combined with multi-cycle technical maturity.</p>
+    <p><strong>Low-Separation Regimes (Baseball, Judo, Weightlifting):</strong> Conversely, <em>Baseball</em> (CASI = 0.011), <em>Judo</em> (CASI = 0.033), and <em>Weightlifting</em> (CASI = 0.045) display near-zero separation (median height/weight deltas 0.0–2.0, CV AUC ~0.44–0.50). In Judo and Weightlifting, strict weight-category divisions equalize size within classes so sport-level averages cancel out. In Baseball, positional specialization (pitchers vs. infielders) and bat-ball skill override gross anthropometry.</p>
+
+    <h2>4. What the NOC Should and Should Not Conclude</h2>
+    <div class="grid2">
+      <div class="callout-teal">
+        <strong>What the NOC SHOULD Conclude</strong>
+        <ul>
+          <li>Use <code>dbo.usp_ProfileBenchmark</code> percentiles and calibrated HistGradientBoosting proximity (Holdout AUC = 0.669, ECE = 0.0062) as descriptive conditioning context in high-CASI sports.</li>
+          <li>Always inspect the <em>N</em> &ge; 30 reliability flag and Height/Weight completeness % before acting on narrow year-window queries.</li>
+          <li>Evaluate weight-class and positional sports at the <em>event/weight-division</em> level rather than sport-wide aggregates.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <strong>What the NOC MUST NOT Conclude</strong>
+        <ul>
+          <li><strong>No Exclusion Rule:</strong> Physical benchmarks must NEVER be used to screen athletes out of funding or talent pathways. Even in top-CASI sports (AUC ~0.72), medallist and non-medallist envelopes overlap heavily.</li>
+          <li>Do not equate morphological proximity with physiological readiness: VO2max, power-to-weight, tactical IQ, and coaching drive podium outcomes beyond static height/weight.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:8pt;color:#64748b;margin-top:8px;">Data Limitation: Historical records scraped from sports-reference.com (Griffin, 2018; DOI 10.6084/m9.figshare.6121274.v1) exhibit 2.60% Height and 3.04% Weight missingness in 1996–2016 and may contain third-party transcription gaps.</p>
+    </body></html>

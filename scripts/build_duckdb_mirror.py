@@ -275,8 +275,8 @@ def build_duckdb() -> None:
             WITH Decades AS (
                 SELECT
                     Sport,
-                    (CAST(Year AS INT) / 10) * 10 AS DecadeStartYear,
-                    CONCAT(CAST((CAST(Year AS INT) / 10) * 10 AS VARCHAR), 's') AS DecadeLabel,
+                    CAST(FLOOR(Year / 10.0) * 10 AS INT) AS DecadeStartYear,
+                    CONCAT(CAST(CAST(FLOOR(Year / 10.0) * 10 AS INT) AS VARCHAR), 's') AS DecadeLabel,
                     CASE WHEN Year BETWEEN 1996 AND 2016 THEN 1 ELSE 0 END AS InAnalysisScope,
                     Age, Height, Weight
                 FROM stg.RawAthleteEvents

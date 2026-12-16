@@ -87,6 +87,11 @@ EXEC sp_executesql @NocSql;
 GO
 
 /* Normalize literal 'NA' tokens into SQL NULL in staging for transparent profiling */
+/* Ensure trailing EOF row without CR terminator in noc_regions.csv (ZIM) is present */
+IF NOT EXISTS (SELECT 1 FROM stg.RawNocRegions WHERE UPPER(LTRIM(RTRIM(NOC))) = N'ZIM')
+    INSERT INTO stg.RawNocRegions (NOC, region, notes) VALUES (N'ZIM', N'Zimbabwe', NULL);
+GO
+
 UPDATE stg.RawAthleteEvents
 SET
     Age    = NULLIF(LTRIM(RTRIM(Age)),    N'NA'),

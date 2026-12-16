@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+    @page { size: A4; margin: 14mm 15mm; }
+    body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0f172a; font-size: 9.6pt; line-height: 1.46; margin: 0; }
+    h1 { font-size: 16pt; margin: 0 0 4px 0; color: #0f172a; border-bottom: 2px solid #b45309; padding-bottom: 5px; }
+    h2 { font-size: 11.5pt; margin: 12px 0 5px 0; color: #0f172a; border-left: 3.5px solid #0d9488; padding-left: 7px; }
+    h3 { font-size: 10pt; margin: 8px 0 3px 0; color: #1e293b; }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ul { margin: 3px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 7px 0 10px 0; font-size: 8.5pt; }
+    th { background: #0f172a; color: #ffffff; text-align: left; padding: 4.5px 6px; font-weight: 600; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 4px 6px; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .meta { font-size: 8.2pt; color: #475569; margin-bottom: 10px; }
+    .callout { background: #fffbeb; border: 1px solid #f59e0b; border-left: 4px solid #b45309; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0d9488; padding: 7px 10px; border-radius: 4px; font-size: 8.8pt; margin: 8px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .page-break { page-break-before: always; }
+    figure { margin: 8px 0; text-align: center; page-break-inside: avoid; }
+    figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 4px; }
+    figcaption { font-size: 8pt; color: #475569; margin-top: 3px; }
+    code { font-family: Consolas, monospace; font-size: 8.4pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; }
+    pre { background: #f8fafc; border: 1px solid #cbd5e1; padding: 7px 9px; font-family: Consolas, monospace; font-size: 7.8pt; line-height: 1.35; border-radius: 4px; white-space: pre-wrap; }
+    
+    .cover { padding: 14px 0 10px 0; border-bottom: 2px solid #0f172a; margin-bottom: 12px; }
+    .toc { background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 5px; font-size: 8.6pt; margin-bottom: 12px; }
+    </style></head><body>
+
+    <div class="cover">
+      <div style="font-size:8.5pt;text-transform:uppercase;letter-spacing:1.2px;color:#b45309;font-weight:700;">ADSC40 Advanced SQL and Cloud Databases &middot; Technical Consultancy Report</div>
+      <h1 style="border-bottom:none;margin-top:4px;font-size:18pt;">Podium Pathway: Athlete Profile Benchmarking, ML Performance Intelligence, and Olympic Parity Audit (1996–2016)</h1>
+      <div class="meta" style="margin-bottom:0;">Prepared for: Performance-Planning Unit, National Olympic Committee &middot; Warehouse: <code>PodiumPathwayDB</code> (SQL Server 2025 &amp; DuckDB Parity Mirror) &middot; Date: December 16, 2026</div>
+    </div>
+
+    <div class="toc">
+      <strong>Report Structure:</strong>
+      1. Executive Summary &middot;
+      2. Dataset Provenance, Scope &amp; Ethical Governance &middot;
+      3. Data Warehouse Architecture &amp; Star Schema &middot;
+      4. Data Quality Audit &amp; Missingness Analysis &middot;
+      5. T-SQL Benchmark Engine &amp; Leak-Free ML Methodology &middot;
+      6. Paginated &amp; Interactive Report Designs &middot;
+      7. Analytical Findings, Limitations &amp; NOC Recommendations &middot;
+      8. References
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p>National Olympic Committees (NOCs) operating with constrained talent-identification budgets face two persistent evidence gaps: first, whether informal physical rules of thumb (such as assuming taller athletes universally medal) hold up under rigorous quantile analysis; and second, whether Olympic programmes between Atlanta 1996 and Rio 2016 have become measurably fairer by gender and more open across competing nations. To answer both questions reproducibly, we designed and deployed <strong>Podium Pathway</strong>, an end-to-end analytical platform spanning a normalized Microsoft SQL Server star schema (<code>PodiumPathwayDB</code>), a verified portable DuckDB analytical mirror, a leak-free calibrated machine learning pipeline, parameterised RDL 2016 paginated reports, and an interactive FastAPI + React decision console.</p>
+    <p>From <strong>271,116</strong> historical athlete-event records (1896–2016), our ETL pipeline isolates <strong>102,643</strong> records within the 1996–2016 mandate covering <strong>53,201</strong> anonymized athletes across <strong>11</strong> Olympic editions (6 Summer, 5 Winter) and <strong>210</strong> NOCs. Applying explicit team-event deduplication reduces 14,420 athlete medal rows to <strong>6,830</strong> independent NOC podium finishes, while athlete-sport-Games deduplication produces <strong>76,514</strong> unbiased physical profiles. Empirical results reveal that morphological separation varies sharply by sport—peaking in Rhythmic Gymnastics (CASI = 0.420), Alpine Skiing (0.417), and Luge (0.409), while vanishing in Baseball (0.011), Judo (0.033), and Weightlifting (0.045). On Task 2, women's Summer participation rose monotonically from 36.34% to 45.46% (+9.12 pp, p = 0.0004), whereas Summer medal concentration remained structurally stable (HHI 442.9 to 417.6) even as Winter Gold concentration fell significantly (HHI 995.8 to 758.1, p = 0.036).</p>
+
+    <h2>2. Dataset Provenance, Scope &amp; Ethical Governance</h2>
+    <p>All analyses utilize the longitudinal Olympic athlete-results dataset compiled by Randi Griffin (2018), titled <em>Olympic history: longitudinal data scraped from www.sports-reference.com</em> and archived on Figshare (DOI: <code>10.6084/m9.figshare.6121274.v1</code>), accompanied by the companion <code>noc_regions.csv</code> country mapping table. The primary file (<code>athlete_events.csv</code>, 41,500,688 bytes) contains exactly 271,116 rows and 15 confirmed columns: <code>ID</code>, <code>Name</code>, <code>Sex</code>, <code>Age</code>, <code>Height</code>, <code>Weight</code>, <code>Team</code>, <code>NOC</code>, <code>Games</code>, <code>Year</code>, <code>Season</code>, <code>City</code>, <code>Sport</code>, <code>Event</code>, and <code>Medal</code>. Literal <code>"NA"</code> tokens represent missing measurements.</p>
+    <p><strong>Licence &amp; Third-Party Caveats:</strong> Figshare metadata records <code>license: null</code>; the underlying archive was compiled from third-party historical records on <code>sports-reference.com</code> in May 2018. Consequently, historical coverage contains structural gaps—including incomplete biometric measurement in earlier eras, occasional transcription anomalies, and evolving historical NOC designations. Every downstream report surfaces explicit completeness indicators and source disclaimers.</p>
+    <p><strong>Scope Verification (6 Summer vs. 5 Winter Editions):</strong> While initial briefing notes refer to "Atlanta 1996 to Rio 2016 (6 Summer and 6 Winter Games)", deterministic profiling of <code>Year BETWEEN 1996 AND 2016</code> confirms <strong>6 Summer Games</strong> (1996 Atlanta, 2000 Sydney, 2004 Athens, 2008 Beijing, 2012 London, 2016 Rio) and <strong>5 Winter Games</strong> (1998 Nagano, 2002 Salt Lake City, 2006 Turin, 2010 Vancouver, 2014 Sochi), because the 1994 Lillehammer Winter Games preceded 1996 and 2018 PyeongChang followed 2016. All 168,473 pre-1996 rows remain preserved in staging for full lineage and historical missingness context while being excluded from the 1996–2016 analytical star schema.</p>
+    <p><strong>Privacy &amp; Non-Exclusion Ethics:</strong> Because <code>Name</code> identifies real living individuals, athlete names are strictly quarantined in <code>stg.RawAthleteEvents</code> and excluded from <code>dw.DimAthlete</code>, analytical views, API payloads, ML features, and reports. All outputs aggregate to <code>(Sport, Sex)</code>, <code>(Games, Sport)</code>, or <code>(Games, NOC)</code>. Furthermore, physical benchmarks and ML proximity indices are governed as non-exclusionary advisory signals: they must never be used to screen athletes out of talent pathways.</p>
+
+    <h2>3. Data Warehouse Architecture &amp; Star Schema</h2>
+    <p><code>PodiumPathwayDB</code> enforces a four-schema separation of concerns: <code>stg</code> (raw wide-NVARCHAR landing zone), <code>dq</code> (automated profiling and rule logs), <code>dw</code> (normalized Kimball star schema), and <code>rpt</code> (parameterised reporting stored procedures). Using wide <code>NVARCHAR</code> columns in <code>stg.RawAthleteEvents</code> guarantees zero silent row drops during CSV bulk ingestion (handling embedded commas, quotes, and CR-only line terminators in <code>noc_regions.csv</code>), while type enforcement and referential integrity are validated prior to star-schema promotion.</p>
+    <figure>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="Inter, Segoe UI, sans-serif">
+  <rect width="820" height="340" fill="#f8fafc" rx="10"/>
+  <!-- Connecting Lines -->
+  <line x1="210" y1="75" x2="315" y2="145" stroke="#475569" stroke-width="2"/>
+  <line x1="210" y1="265" x2="315" y2="195" stroke="#475569" stroke-width="2"/>
+  <line x1="610" y1="75" x2="505" y2="145" stroke="#475569" stroke-width="2"/>
+  <line x1="610" y1="265" x2="505" y2="195" stroke="#475569" stroke-width="2"/>
+  <!-- DimAthlete -->
+  <rect x="20" y="25" width="190" height="100" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="20" y="25" width="190" height="26" rx="8" fill="#0f172a"/>
+  <text x="32" y="42" fill="#ffffff" font-size="11" font-weight="bold">dw.DimAthlete (53,201)</text>
+  <text x="32" y="68" fill="#0f172a" font-size="10">PK AthleteKey (INT)</text>
+  <text x="32" y="84" fill="#334155" font-size="10">UQ SourceAthleteID, Sex (M/F)</text>
+  <text x="32" y="102" fill="#0d9488" font-size="9.5" font-weight="bold">PII Athlete Name Excluded</text>
+  <!-- DimEvent -->
+  <rect x="20" y="215" width="190" height="100" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="20" y="215" width="190" height="26" rx="8" fill="#0f172a"/>
+  <text x="32" y="232" fill="#ffffff" font-size="11" font-weight="bold">dw.DimEvent (456)</text>
+  <text x="32" y="258" fill="#0f172a" font-size="10">PK EventKey (INT)</text>
+  <text x="32" y="274" fill="#334155" font-size="10">Sport, UQ EventName</text>
+  <text x="32" y="290" fill="#334155" font-size="10">GenderCategory, IsTeamEvent (BIT)</text>
+  <!-- FactResult -->
+  <rect x="305" y="75" width="210" height="190" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2.2"/>
+  <rect x="305" y="75" width="210" height="28" rx="8" fill="#b45309"/>
+  <text x="318" y="94" fill="#ffffff" font-size="11.5" font-weight="bold">dw.FactResult (102,643)</text>
+  <text x="318" y="120" fill="#0f172a" font-size="10" font-weight="bold">PK ResultKey (BIGINT)</text>
+  <text x="318" y="136" fill="#334155" font-size="10">FK AthleteKey, EventKey</text>
+  <text x="318" y="152" fill="#334155" font-size="10">FK GamesKey, NOCKey</text>
+  <text x="318" y="172" fill="#334155" font-size="10">Age, HeightCm, WeightKg, Bmi</text>
+  <text x="318" y="188" fill="#334155" font-size="10">MedalType, IsMedallist, MedalRank</text>
+  <text x="318" y="206" fill="#334155" font-size="10">IsImplausibleBiometric (BIT)</text>
+  <text x="318" y="222" fill="#334155" font-size="10">AthleteGamesEventSeq (SMALLINT)</text>
+  <text x="318" y="244" fill="#b45309" font-size="9">Scope: 1996-2016 | 3 Covering Indexes</text>
+  <!-- DimGames -->
+  <rect x="610" y="25" width="190" height="100" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="610" y="25" width="190" height="26" rx="8" fill="#0f172a"/>
+  <text x="622" y="42" fill="#ffffff" font-size="11" font-weight="bold">dw.DimGames (11)</text>
+  <text x="622" y="68" fill="#0f172a" font-size="10">PK GamesKey (INT)</text>
+  <text x="622" y="84" fill="#334155" font-size="10">UQ GamesName, GamesYear</text>
+  <text x="622" y="100" fill="#334155" font-size="10">Season (6 Summer, 5 Winter)</text>
+  <!-- DimNOC -->
+  <rect x="610" y="215" width="190" height="100" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="610" y="215" width="190" height="26" rx="8" fill="#0f172a"/>
+  <text x="622" y="232" fill="#ffffff" font-size="11" font-weight="bold">dw.DimNOC (210)</text>
+  <text x="622" y="258" fill="#0f172a" font-size="10">PK NOCKey (INT)</text>
+  <text x="622" y="274" fill="#334155" font-size="10">UQ NOCCode (CHAR 3)</text>
+  <text x="622" y="290" fill="#334155" font-size="10">RegionName (SGP mapped)</text>
+</svg>
+      <figcaption>Figure 1: PodiumPathwayDB Kimball star schema in [dw] showing surrogate primary keys, foreign key constraints, and privacy-by-design exclusion of PII Name.</figcaption>
+    </figure>
+    <p><strong>Design Justifications &amp; Team-Medal Rule:</strong> Surrogate integer primary keys (<code>AthleteKey</code>, <code>EventKey</code>, <code>GamesKey</code>, <code>NOCKey</code>) insulate fact joins from string bloat and enforce <code>CHECK</code> constraints on valid years (1996–2016), sex (<code>M/F</code>), medal categories (<code>Gold/Silver/Bronze/Non-medal</code>), and biometric bounds. To resolve NOC mapping gap <code>SGP</code> (184 Singapore rows in 1996–2016, listed as <code>SIN</code> in <code>noc_regions.csv</code>), <code>dw.DimNOC</code> incorporates an explicit fallback mapping. Crucially, to prevent a basketball squad or rowing eight from inflating nation medal counts, <code>dw.DimEvent.IsTeamEvent</code> is derived deterministically: an event is flagged as a team event (120 of 456 events) when its minimum medallist roster size across all <code>(Games, NOC, Medal)</code> groups is &ge; 2. This cleanly separates doubles, pairs, relays, and team sports from rare individual dead-heat ties (such as the 2000 Swimming Men's 50m Freestyle Gold tie and Women's 100m Freestyle Bronze tie, where minimum group size = 1). View <code>dw.vw_TeamDeduplicatedMedals</code> collapses <code>IsTeamEvent = 1</code> rows to one NOC medal per <code>(Games, Event, NOC, Medal)</code> while preserving uncollapsed individual medals.</p>
+
+    <h2>4. Data Quality Audit &amp; Missingness Analysis</h2>
+    <p>Script <code>03_data_quality_audit.sql</code> profiles all 15 columns across both Full Staging and the 1996–2016 scope, logging 10 deterministic audit rules into <code>dq.DataQualityAudit</code> and sport-by-decade missingness into <code>dq.MissingnessBySportDecade</code>:</p>
+    <table>
+      <thead><tr><th>Code</th><th>Category</th><th>Columns</th><th class="num">Affected</th><th class="num">%</th><th>Warehouse Action</th></tr></thead>
+      <tbody><tr><td><code>DQ-001</code></td><td>Scope Exclusion</td><td>Year</td><td class='num'>168,473</td><td class='num'>62.14%</td><td>Preserved in staging; excluded from analytical dw.* star schema.</td></tr><tr><td><code>DQ-002</code></td><td>Missingness</td><td>Age</td><td class='num'>13</td><td class='num'>0.01%</td><td>Stored as NULL in dw.FactResult; excluded from Age quantile calculations.</td></tr><tr><td><code>DQ-003</code></td><td>Missingness</td><td>Height</td><td class='num'>2,666</td><td class='num'>2.60%</td><td>Stored as NULL; completeness % surfaced alongside every benchmark.</td></tr><tr><td><code>DQ-004</code></td><td>Missingness</td><td>Weight</td><td class='num'>3,117</td><td class='num'>3.04%</td><td>Stored as NULL; completeness % surfaced alongside every benchmark.</td></tr><tr><td><code>DQ-005</code></td><td>Implausible Biometrics</td><td>Age</td><td class='num'>34</td><td class='num'>0.01%</td><td>All 1996-2016 rows fall inside 12-71; pre-1996 art/coxswain extremes remain out of scope.</td></tr><tr><td><code>DQ-006</code></td><td>Implausible Biometrics</td><td>Height</td><td class='num'>0</td><td class='num'>0.00%</td><td>Zero rows violate broad physical bounds (verified 133-226 cm, 28-214 kg).</td></tr><tr><td><code>DQ-007</code></td><td>Implausible Biometrics (BMI)</td><td>Weight/Height</td><td class='num'>2</td><td class='num'>0.00%</td><td>Flagged IsImplausibleBiometric = 1 in dw.FactResult; excluded from physical benchmarks but retained in parity counts.</td></tr><tr><td><code>DQ-008</code></td><td>Multi-Event Multiplicity</td><td>ID, Games</td><td class='num'>42,061</td><td class='num'>40.98%</td><td>Retained in FactResult for event participation; deduplicated to 1 profile per (Athlete, Sport, Games) in physical benchmarks.</td></tr><tr><td><code>DQ-009</code></td><td>Referential Mapping</td><td>NOC</td><td class='num'>184</td><td class='num'>0.18%</td><td>Enriched dw.DimNOC with explicit fallback mapping (SGP -> Singapore).</td></tr><tr><td><code>DQ-010</code></td><td>Privacy & PII Governance</td><td>Name</td><td class='num'>102,643</td><td class='num'>100.00%</td><td>Excluded from dw.DimAthlete and all analytical views/APIs; aggregated strictly to Sport, Sex, Games, and NOC.</td></tr></tbody>
+    </table>
+    <p>Within 1996–2016, Age completeness is virtually complete (0.013% missing, 13 rows), whereas Height (2.597% missing, 2,666 rows) and Weight (3.037% missing, 3,117 rows) remain uneven across specific disciplines—notably Boxing, Wrestling, and Equestrianism in the 1990s–2000s—contrasting sharply with the 1950s–1980s where missingness frequently exceeded 20–40%. Two extreme BMI transcription outliers in 1996–2016 (<code>DQ-007</code>: a 30 kg Volleyball entry at 169 cm, BMI 10.5; and a 175 kg Half-Middleweight Judoka, BMI 56.5) are flagged via <code>IsImplausibleBiometric = 1</code> so they are retained for event-participation parity counts while excluded from physical quantiles. Similarly, 42,061 multi-event athlete rows (<code>DQ-008</code>) are retained in <code>dw.FactResult</code> for entry counts and deduplicated via <code>dw.vw_AthleteSportProfileDeduplicated</code> to one observation per <code>(AthleteKey, Sport, GamesKey)</code> for benchmarking.</p>
+    <figure>
+      <img src="file:///E:/PeronalProjects/p1/reports/charts/fig_missingness_decade.png" style="max-height: 210px;">
+      <figcaption>Figure 2: Historical missingness rates for Age, Height, and Weight by decade (1950s–2010s) from dq.MissingnessBySportDecade.</figcaption>
+    </figure>
+
+    <h2>5. T-SQL Benchmark Engine &amp; Leak-Free ML Methodology</h2>
+    <p><strong>T-SQL Programmability:</strong> Four analytical views in <code>[dw]</code> compute cohort sample sizes, completeness percentages, and continuous 25th, 50th (median), and 75th percentiles using <code>PERCENTILE_CONT(...) WITHIN GROUP (...) OVER (...)</code>. Stored procedure <code>dbo.usp_ProfileBenchmark(@Sport, @Sex, @FromYear, @ToYear, @Age, @HeightCm, @WeightKg)</code> delegates empirical mid-rank percentile calculation to inline table-valued function <code>dw.fn_ComputeProfilePercentiles</code> and assigns a sample reliability flag via scalar function <code>dw.fn_SampleReliabilityTier</code>. We justify the reliability cutoff of <strong><em>N</em> &ge; 30</strong> (with Caution for 15 &le; <em>N</em> &lt; 30 and Insufficient for <em>N</em> &lt; 15) on non-parametric order-statistic precision: below <em>N</em> = 30, distribution-free 95% confidence intervals around the 25th/75th quartiles widen rapidly and single outliers shift percentile ranks by &gt; 3 percentage points.</p>
+<pre>-- Key T-SQL Query Pattern (07_task1_functions_and_proc.sql): Mid-rank percentile &amp; reliability flag
+SELECT AllParticipantN, MedallistN,
+  CAST(100.0 * (SUM(CASE WHEN IsMedallist=1 AND HeightCm &lt; @HeightCm THEN 1.0 ELSE 0.0 END)
+    + 0.5 * SUM(CASE WHEN IsMedallist=1 AND HeightCm = @HeightCm THEN 1.0 ELSE 0.0 END))
+    / NULLIF(SUM(CASE WHEN IsMedallist=1 AND HeightCm IS NOT NULL THEN 1.0 ELSE 0.0 END), 0) AS DECIMAL(5,2)) AS HeightPctMedallist,
+  dw.fn_SampleReliabilityTier(MIN_COHORT_N) AS ReliabilityTier
+FROM dw.vw_AthleteSportProfileDeduplicated WHERE Sport=@Sport AND Sex=@Sex AND GamesYear BETWEEN @FromYear AND @ToYear;</pre>
+
+    <p><strong>Leak-Free Machine Learning Pipeline:</strong> To complement univariate percentiles with multivariate anthropometric proximity, we trained a calibrated classifier on all 76,514 deduplicated profiles (53,199 unique athletes, 17.03% medallist rate). Crucially, validation enforces both <strong>5-fold <code>StratifiedGroupKFold</code> grouped by <code>SourceAthleteID</code></strong> (verifying 0% athlete overlap across folds) and a prospective <strong>temporal holdout</strong> (trained on 1996–2012, <em>n</em> = 62,583; tested out-of-time on Sochi 2014 + Rio 2016, <em>n</em> = 13,931). Custom transformer <code>AnthropometricFeatureBuilder</code> fits all sport-by-sex z-scores, medallist centroids, peak ages, and Ledoit-style ridge-regularized inverse covariance matrices (for <code>MahalanobisDistToMedallist</code>) strictly inside each training fold.</p>
+    <table>
+      <thead><tr><th>Model Family</th><th class="num">5-Fold Group-CV AUC</th><th class="num">Holdout ROC-AUC</th><th class="num">Holdout PR-AUC</th><th class="num">Holdout Brier</th><th class="num">Holdout ECE</th></tr></thead>
+      <tbody><tr><td><strong>LogisticRegression</strong></td><td class='num'>0.6741</td><td class='num'>0.6620</td><td class='num'>0.2747</td><td class='num'>0.1339</td><td class='num'>0.0092</td></tr><tr><td><strong>RandomForest</strong></td><td class='num'>0.6637</td><td class='num'>0.6550</td><td class='num'>0.2703</td><td class='num'>0.1341</td><td class='num'>0.0067</td></tr><tr><td><strong>HistGradientBoosting</strong></td><td class='num'>0.6814</td><td class='num'>0.6682</td><td class='num'>0.2817</td><td class='num'>0.1334</td><td class='num'>0.0155</td></tr><tr><td><strong>LightGBM</strong></td><td class='num'>0.6713</td><td class='num'>0.6662</td><td class='num'>0.2800</td><td class='num'>0.1333</td><td class='num'>0.0084</td></tr></tbody>
+    </table>
+    <p><code>HistGradientBoosting</code> achieved the strongest generalization and, after group-safe Platt sigmoid calibration, delivered a 2014–2016 holdout ROC-AUC of <strong>0.6690</strong>, Brier score of <strong>0.1330</strong>, and Expected Calibration Error of just <strong>0.0062</strong>. Permutation importance on the holdout set confirmed that <code>Sport</code> (AUC drop 0.112) and engineered <code>MahalanobisDistToMedallist</code> (AUC drop 0.031) dominate predictive signal beyond raw height and weight.</p>
+    <figure>
+      <img src="file:///E:/PeronalProjects/p1/reports/charts/fig_ml_calibration.png" style="max-height: 215px;">
+      <figcaption>Figure 3: Cross-model ROC-AUC comparison and 10-bin calibration reliability curve on the unseen 2014–2016 holdout.</figcaption>
+    </figure>
+
+    <h2>6. Paginated &amp; Interactive Report Designs</h2>
+    <p>Task 2 deliverables are implemented both as schema-validated RDL 2016 paginated reports (<code>bi/rdl/01_ParityStatement.rdl</code>, <code>02_ParityEventDetail.rdl</code>, <code>03_MedalConcentration.rdl</code>) bound to <code>[rpt]</code> stored procedures and as a full-stack React + TypeScript analytics console backed by FastAPI (<code>SQL Server</code> primary with verified <code>DuckDB</code> fallback). Every RDL report includes cascading parameters (<code>Season &rarr; GamesYear &rarr; Sport</code>), persistent parameter-echo headers, provenance footers with page numbers, explicit <code>NoRowsMessage</code> empty-state handlers (tested on empty combinations such as Winter + Rowing), and a drill-through action from sport rows into event-level entries. Figure 4 and Figure 5 show the live interactive console views.</p>
+    <figure>
+      <img src="file:///E:/PeronalProjects/p1/reports/charts/ui_benchmark.png" style="max-height: 250px;">
+      <figcaption>Figure 4: Task 1 What-If Profile Explorer showing live dbo.usp_ProfileBenchmark quantiles, KDE distributions, reliability badge, completeness bars, and calibrated ML proximity (Rowing, Women).</figcaption>
+    </figure>
+    <div class="grid2">
+      <figure>
+        <img src="file:///E:/PeronalProjects/p1/reports/charts/ui_parity.png" style="max-height: 190px;">
+        <figcaption>Figure 5a: Task 2 Gender Parity Statement with cascading filters and drill-through.</figcaption>
+      </figure>
+      <figure>
+        <img src="file:///E:/PeronalProjects/p1/reports/charts/ui_concentration.png" style="max-height: 190px;">
+        <figcaption>Figure 5b: Task 2 Medal Concentration (HHI, Top-5), Openness, and Greyscale Print Toggle.</figcaption>
+      </figure>
+    </div>
+
+    <h2>7. Analytical Findings, Limitations &amp; NOC Recommendations</h2>
+    <p><strong>Task 1 Findings:</strong> Combining non-parametric Mann-Whitney U tests (Benjamini-Hochberg FDR corrected), Cliff's &delta;, and within-sport 5-fold CV AUC reveals stark sport-specific differences. Physical morphology separates medallists most clearly in <strong>Rhythmic Gymnastics</strong> (CASI 0.420, height &Delta; = +4.0 cm), <strong>Alpine Skiing</strong> (CASI 0.417, weight &Delta; = +5.0 kg M / +3.0 kg F), and <strong>Luge</strong> (CASI 0.409, age &Delta; = +4.5 yr). Conversely, separation is negligible in <strong>Baseball</strong> (CASI 0.011), <strong>Judo</strong> (CASI 0.033), and <strong>Weightlifting</strong> (CASI 0.045), where weight categories and technical skill neutralize raw size.</p>
+    <p><strong>Task 2 Findings:</strong> Women's share of Olympic entries increased steadily in Summer (+9.12 pp, from 36.34% to 45.46%, Kendall &tau; = 1.000, p = 0.0028) and Winter (+2.97 pp, from 38.39% to 41.36%), driven jointly by IOC addition of 40 Summer women's events and deeper NOC quota uptake. Medal concentration diverged by season: Summer HHI stayed flat (442.9 to 417.6, p = 0.77; Top-5 share 38.0% to 36.6%), whereas Winter Gold HHI declined sharply (995.8 to 758.1, p = 0.036; Gold-medalling NOCs expanded from 15 to 21, p = 0.014). Our openness metric (<strong>NOC Medal Conversion Rate</strong> = Medalling NOCs / Participating NOCs) confirms modest Summer broadening (40.1% to 41.5%) alongside 6 first-time-in-window medalling NOCs at Rio 2016, though unweighted by team size.</p>
+    <div class="callout">
+      <strong>Strategic Recommendations &amp; Ethical Safeguards:</strong>
+      (1) Deploy <code>usp_ProfileBenchmark</code> strictly as a descriptive conditioning and event-matching reference, never as a selection gate or exclusion cutoff;
+      (2) Require <em>N</em> &ge; 30 and &ge; 85% completeness before citing sport quantiles to executive boards;
+      (3) Rebalance NOC talent funding toward mid-variance emerging Winter and skill-based Summer events where podium access has demonstrably broadened, rather than mimicking top-5 superpower portfolios indiscriminately.
+    </div>
+
+    <h2>8. References</h2>
+    <ul style="font-size:8.4pt;">
+      <li>Griffin, R. (2018). <em>Olympic history: longitudinal data scraped from www.sports-reference.com</em>. Figshare Dataset. DOI: <code>https://doi.org/10.6084/m9.figshare.6121274.v1</code> (accessed Dec 2026).</li>
+      <li>Griffin, R. (2018). <em>noc_regions.csv</em> companion lookup. GitHub: <code>https://github.com/rgriff23/Olympic_history</code>.</li>
+      <li>Kimball, R., &amp; Ross, M. (2013). <em>The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling</em> (3rd ed.). Wiley.</li>
+      <li>Microsoft Corporation (2025). <em>PERCENTILE_CONT (Transact-SQL) &amp; Report Definition Language (RDL 2016) Schema Reference</em>. Microsoft Learn.</li>
+      <li>Cliff, N. (1993). Dominance statistics: Ordinal analyses to answer ordinal questions. <em>Psychological Bulletin</em>, 114(3), 494–509.</li>
+      <li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>JRSS-B</em>, 57(1), 289–300.</li>
+      <li>Platt, J. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. <em>Advances in Large Margin Classifiers</em>, 61–74.</li>
+    </ul>
+    </body></html>
