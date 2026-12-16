@@ -1,0 +1,62 @@
+{
+  "athlete_events_rows": 271116,
+  "athlete_events_sha256": "1751e89b509dd8c0fa0979ee258eef4374aa93f17d64cd07383ad3f57c5aabd7",
+  "noc_regions_rows": 230,
+  "noc_regions_sha256": "d9be65009dd12851058119cfc1df207cf64ce9c5dd2c3cd85bb95342f59c47f7",
+  "columns": [
+    "ID",
+    "Name",
+    "Sex",
+    "Age",
+    "Height",
+    "Weight",
+    "Team",
+    "NOC",
+    "Games",
+    "Year",
+    "Season",
+    "City",
+    "Sport",
+    "Event",
+    "Medal"
+  ],
+  "scope_1996_2016_rows": 102643,
+  "scope_summer_games_count": 6,
+  "scope_summer_games": [
+    "1996 Summer",
+    "2000 Summer",
+    "2004 Summer",
+    "2008 Summer",
+    "2012 Summer",
+    "2016 Summer"
+  ],
+  "scope_winter_games_count": 5,
+  "scope_winter_games": [
+    "1998 Winter",
+    "2002 Winter",
+    "2006 Winter",
+    "2010 Winter",
+    "2014 Winter"
+  ],
+  "scope_age_min_max": [
+    12.0,
+    71.0
+  ],
+  "scope_height_min_max": [
+    133.0,
+    226.0
+  ],
+  "scope_weight_min_max": [
+    28.0,
+    214.0
+  ],
+  "scope_missing_pct": {
+    "Age": 0.013,
+    "Height": 2.597,
+    "Weight": 3.037,
+    "Medal": 85.951
+  },
+  "unmapped_nocs_in_scope": [
+    "SGP"
+  ]
+}

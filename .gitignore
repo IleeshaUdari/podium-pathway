@@ -1,0 +1,32 @@
+# Python & Environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Data & Large Binaries (reproducible via scripts/)
+data/raw/*.csv
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+database/*.bak
+database/*.mdf
+database/*.ldf
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+.env
+.env.local
