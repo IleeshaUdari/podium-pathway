@@ -77,7 +77,7 @@ export const ParityPage: React.FC = () => {
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-            Task 2 · Report 1 &amp; Drill-Through
+            Governance · Gender Parity &amp; Event Drill-Through
           </div>
           <h2 className="mt-1 font-editorial text-2xl font-semibold text-slate-900">
             Gender Parity Statement &amp; Event Access Audit

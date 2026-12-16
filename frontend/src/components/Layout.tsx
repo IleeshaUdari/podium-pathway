@@ -14,9 +14,9 @@ import { api } from "../api/client";
 
 const NAV_ITEMS = [
   { to: "/", label: "Executive Brief", sub: "NOC Decision Summary", icon: Activity },
-  { to: "/benchmark", label: "Profile Explorer", sub: "Task 1 & ML Scorer", icon: SlidersHorizontal },
+  { to: "/benchmark", label: "Profile Explorer", sub: "Quantiles & ML Scorer", icon: SlidersHorizontal },
   { to: "/separation", label: "Physical Separation", sub: "Effect Sizes & CASI", icon: BarChart3 },
-  { to: "/parity", label: "Gender Parity", sub: "Task 2 & Drill-Through", icon: Scale },
+  { to: "/parity", label: "Gender Parity", sub: "Entry Share & Drill-Through", icon: Scale },
   { to: "/concentration", label: "Medal Concentration", sub: "HHI, Top-5 & Openness", icon: Award },
   { to: "/quality", label: "Data Quality & Lineage", sub: "Star Schema & Rules", icon: Database },
 ];

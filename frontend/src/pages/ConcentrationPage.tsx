@@ -39,7 +39,7 @@ export const ConcentrationPage: React.FC = () => {
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div className="text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Task 2 · Report 2 &amp; Openness Metric
+            Governance · Medal Concentration &amp; Openness
           </div>
           <h2 className="mt-1 font-editorial text-2xl font-semibold text-slate-900">
             Medal Concentration (HHI &amp; Top-5 Share) &amp; Podium Openness

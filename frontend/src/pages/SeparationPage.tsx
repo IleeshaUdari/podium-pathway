@@ -39,7 +39,7 @@ export const SeparationPage: React.FC = () => {
     <div className="space-y-6">
       <header className="border-b border-slate-200 pb-4">
         <div className="text-xs font-semibold uppercase tracking-widest text-amber-700">
-          Task 1 · Inferential Effect Sizes &amp; Separation Science
+          Anthropometry · Inferential Effect Sizes &amp; Separation Science
         </div>
         <h2 className="mt-1 font-editorial text-2xl font-semibold text-slate-900">
           Where Physical Morphology Separates Medallists vs. Non-Medallists

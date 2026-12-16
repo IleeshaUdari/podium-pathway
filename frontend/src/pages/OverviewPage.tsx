@@ -64,7 +64,7 @@ export const OverviewPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
               <SlidersHorizontal className="h-4 w-4" />
-              Task 1 · Physical Benchmark Engine
+              Anthropometry · Physical Benchmark Engine
             </div>
             <h3 className="mt-2 font-editorial text-xl font-semibold text-slate-900">
               Where Physical Morphology Matters—and Where It Does Not
@@ -107,7 +107,7 @@ export const OverviewPage: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700">
               <Scale className="h-4 w-4" />
-              Task 2 · Parity &amp; Concentration Audit
+              Governance · Parity &amp; Concentration Audit
             </div>
             <h3 className="mt-2 font-editorial text-xl font-semibold text-slate-900">
               Near-Monotonic Gender Gains vs. Divergent Podium Concentration

@@ -60,7 +60,7 @@ export const BenchmarkPage: React.FC = () => {
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div className="text-xs font-semibold uppercase tracking-widest text-amber-700">
-            Task 1 · What-If Profile Explorer &amp; ML Scoring
+            Anthropometry · What-If Profile Explorer &amp; ML Scoring
           </div>
           <h2 className="mt-1 font-editorial text-2xl font-semibold text-slate-900">
             Athlete Profile Benchmark Engine
